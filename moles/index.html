@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La machine de Moles · le critique mécanique</title>
+<meta name="description" content="Abraham Moles's mechanical critic (1958–1971), rebuilt to run in the browser: information aesthetics, supersigns, apperception, phantom forms.">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0c0a;--ink2:#171512;--line:#2e2a24;--paper:#efe6d2;--dim:#8c8577;--ochre:#e2a03f;--red:#d4553f;--green:#8fd18b;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'EB Garamond',Garamond,serif;--panel:404px;--strip:104px}
+[hidden]{display:none!important}*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;overflow:hidden}
+body.en [lang=fr],body:not(.en) [lang=en]{display:none!important}
+button{font:inherit;color:inherit}
+a{color:var(--ochre)}
+/* grain + vignette, as on the tower */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:radial-gradient(ellipse at 40% 40%,transparent 55%,rgba(0,0,0,.45));mix-blend-mode:multiply}
+#hud{position:fixed;top:14px;left:18px;right:calc(var(--panel) + 120px);display:flex;flex-direction:column;gap:3px;z-index:5;pointer-events:none}
+#hud h1{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:.06em;margin:0;line-height:1;text-transform:uppercase}
+#hud .sub{font-family:var(--serif);font-style:italic;font-size:15px;color:#cbbf9f}
+#state{color:#d9c7a0;font-style:italic;font-family:var(--serif);font-size:15px;min-height:19px}
+#state .bar{display:inline-block;vertical-align:middle;width:120px;height:3px;background:var(--line);margin-left:8px}#state .bar i{display:block;height:100%;background:var(--ochre)}
+#langsw{position:fixed;top:12px;right:calc(var(--panel) + 14px);z-index:6;display:flex;border:1px solid var(--line);background:rgba(20,18,15,.8)}
+#langsw #curtain{color:var(--ochre);font-size:11px;letter-spacing:.06em;padding:3px 10px;text-decoration:none;border-right:1px solid var(--line);align-self:center}#langsw #curtain:hover{background:var(--ochre);color:var(--ink)}
+#langsw button{background:none;border:0;color:var(--dim);font-size:11px;letter-spacing:.08em;padding:3px 8px;cursor:pointer}#langsw button.on{color:var(--ink);background:var(--paper)}
+/* stage */
+#stage{position:fixed;top:86px;left:0;right:var(--panel);bottom:var(--strip);overflow:auto;padding:6px 18px 30px}
+#stage::-webkit-scrollbar,#tabs .body::-webkit-scrollbar{width:8px}#stage::-webkit-scrollbar-thumb,#tabs .body::-webkit-scrollbar-thumb{background:#2a261f}
+.bench{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;max-width:1180px}
+.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,25,20,.7),rgba(18,16,13,.7));padding:10px 12px;position:relative}
+.card h3{margin:0 0 6px;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre)}
+.card h3 .n{color:var(--dim);margin-right:6px}
+.card .q{font-family:var(--serif);font-style:italic;font-size:13.5px;color:#cbbf9f;margin:4px 0 0;line-height:1.3}
+.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}
+@media (max-width:1250px){.span4,.span5,.span7,.span8{grid-column:span 6}}
+@media (max-width:960px){.bench>.card{grid-column:span 12}}
+.title-row{display:flex;align-items:baseline;gap:14px;grid-column:span 12;margin-top:4px}
+.title-row h2{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:.02em;word-break:break-all}
+.verdict{font-family:var(--serif);font-style:italic;font-size:17px}.verdict.keep{color:var(--ochre)}.verdict.drop{color:var(--dim)}
+.levels{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:10px;align-items:end}
+.levels figure{margin:0}.levels canvas{width:100%;height:auto;display:block;image-rendering:pixelated;background:#000;border:1px solid var(--line)}
+.levels figcaption{margin-top:5px;font-size:10.5px;color:var(--dim);line-height:1.35}.levels figcaption b{color:var(--paper);font-weight:500;font-family:var(--serif);font-size:15px;margin-right:4px}
+.levels figure.crit canvas{border-color:var(--ochre);box-shadow:0 0 0 1px var(--ochre),0 0 18px rgba(226,160,63,.25)}
+.levels figure.crit figcaption b{color:var(--ochre)}
+svg text{font-family:var(--mono);font-size:10px;fill:#bfb5a0}svg .serif{font-family:var(--serif);font-size:13px;fill:var(--paper)}
+.dials{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.dials .lab{font-size:10px;color:var(--dim);margin-top:-4px}
+.bigW{display:flex;align-items:baseline;gap:12px;margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
+.bigW .v{font-family:var(--serif);font-size:44px;line-height:1}.bigW .t{color:var(--dim);font-size:11px;line-height:1.5}
+.phantom canvas{width:100%;image-rendering:pixelated;display:block;border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:11px;margin-top:6px}.kv span:nth-child(odd){color:var(--dim)}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.degr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.degr figure{margin:0}.degr canvas{width:100%;display:block;border:1px solid var(--line)}
+.degr figcaption{font-size:10.5px;color:var(--dim);margin-top:4px;line-height:1.5}.meter{height:4px;background:var(--line);margin-top:2px;position:relative}.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--paper)}.meter.a i{background:var(--ochre)}
+.icon-scale{display:flex;gap:2px;align-items:flex-end;height:64px;margin-top:6px}.icon-scale div{flex:1;background:#3a342b;position:relative}.icon-scale div.top{background:var(--ochre)}
+.icon-scale-l{display:flex;gap:2px;font-size:9px;color:var(--dim)}.icon-scale-l span{flex:1;text-align:center}
+.perms{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.perms figure{margin:0}.perms canvas{width:100%;display:block;border:1px solid var(--line)}.perms figcaption{font-size:10.5px;color:var(--dim);margin-top:4px;line-height:1.45}.perms .keep{color:var(--ochre)}
+.btn{background:none;border:1px solid var(--line);color:var(--paper);padding:5px 10px;cursor:pointer;font-size:11px;letter-spacing:.04em}
+.btn:hover{border-color:var(--ochre);color:var(--ochre)}.btn.primary{border-color:var(--ochre);color:var(--ink);background:var(--ochre)}.btn.primary:hover{background:#f0b45a;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+/* empty state */
+#empty{position:fixed;top:86px;left:18px;right:calc(var(--panel) + 18px);bottom:calc(var(--strip) + 18px);border:1px dashed #4a4336;display:flex;align-items:center;justify-content:center;text-align:center;z-index:2}
+#empty .inner{max-width:560px}#empty h2{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 8px;letter-spacing:.03em}
+#empty p{font-family:var(--serif);font-size:16.5px;line-height:1.45;color:#ddd2bb;margin:0 0 16px}
+#empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+body.drag #empty,body.drag #strip{border-color:var(--ochre);background:rgba(226,160,63,.05)}
+/* filmstrip */
+#strip{position:fixed;left:0;right:var(--panel);bottom:0;height:var(--strip);border-top:1px solid var(--line);background:rgba(13,12,10,.95);display:flex;gap:8px;align-items:center;padding:8px 12px;overflow-x:auto;z-index:3}
+#strip .th{flex:0 0 auto;height:76px;position:relative;cursor:pointer;border:1px solid var(--line);opacity:.82}
+#strip .th:hover{opacity:1}#strip .th.on{border-color:var(--ochre);opacity:1;box-shadow:0 0 12px rgba(226,160,63,.3)}
+#strip .th img{height:100%;display:block}
+#strip .th .w{position:absolute;left:0;bottom:0;background:rgba(13,12,10,.85);padding:0 4px;font-size:10px}#strip .th.keep .w{color:var(--ochre)}
+#strip .th .x{position:absolute;right:0;top:0;background:rgba(13,12,10,.85);border:0;color:var(--dim);cursor:pointer;padding:0 4px;display:none}#strip .th:hover .x{display:block}
+#strip .add{flex:0 0 auto;height:76px;width:76px;border:1px dashed #4a4336;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:30px;color:var(--dim);cursor:pointer;background:none}
+#strip .add:hover{color:var(--ochre);border-color:var(--ochre)}
+/* panel */
+#panel{position:fixed;top:0;right:0;bottom:0;width:var(--panel);background:rgba(13,12,10,.96);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:4}
+#tabbar{display:flex;border-bottom:1px solid var(--line)}
+#tabbar button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);padding:11px 0 9px;cursor:pointer;font-size:11px;letter-spacing:.06em}
+#tabbar button.on{color:var(--paper);border-bottom-color:var(--ochre)}
+#tabs{flex:1;position:relative;min-height:0}#tabs .body{position:absolute;inset:0;overflow:auto;padding:12px 16px 30px}
+.tab h2{font-family:var(--serif);font-weight:400;font-size:20px;margin:8px 0 4px}
+.tab h4{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);margin:18px 0 6px}
+.tab p,.notes{font-family:var(--serif);font-size:14.5px;line-height:1.42;color:#e6dcc6}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin:8px 0}.ctl label{color:#cfc5b0}.ctl .val{text-align:right;color:var(--paper);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{grid-column:span 2;width:100%;accent-color:var(--ochre)}
+.ctl small{grid-column:span 2;color:var(--dim);font-size:10.5px;line-height:1.4}
+select,input[type=number]{background:var(--ink2);color:var(--paper);border:1px solid var(--line);font:inherit;padding:3px 5px}
+.tag{font-size:9px;letter-spacing:.08em;border:1px solid;padding:0 3px;margin-left:5px;vertical-align:1px}.tag.m{color:var(--ochre)}.tag.i{color:#9fb0c8}
+.toggle{display:flex;gap:8px;align-items:flex-start;margin:8px 0;cursor:pointer}.toggle input{accent-color:var(--ochre);margin-top:2px}
+.runbar{display:flex;gap:8px;margin:10px 0}
+.oe{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;padding:6px 0;border-bottom:1px solid #221f1a;cursor:pointer;align-items:center}.oe:hover{background:#16140f}
+.oe img{width:52px;height:52px;object-fit:cover;border:1px solid var(--line)}.oe .nm{font-family:var(--serif);font-size:15px;word-break:break-all}.oe .mt{font-size:10.5px;color:var(--dim)}
+.oe .wb{height:3px;background:var(--line);margin-top:3px}.oe .wb i{display:block;height:100%;background:var(--paper)}.oe.keep .wb i{background:var(--ochre)}
+.theta{border-top:1px dashed var(--ochre);margin:6px 0;color:var(--ochre);font-size:10px;padding-top:3px;letter-spacing:.08em}
+.map svg{width:100%;height:auto;display:block;border:1px solid var(--line);background:#100f0c;margin-top:4px}
+.me{border-bottom:1px solid #221f1a;padding:10px 0 12px}.me .st{font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.me h5{font-family:var(--serif);font-weight:400;font-size:17px;margin:2px 0 6px}
+.me math{font-size:17px;color:#f3ead6;margin:6px 0;display:block math;overflow-x:auto;max-width:100%}
+.me .cap{font-family:var(--serif);font-size:14px;line-height:1.38;color:#e1d7c1;margin:6px 0}
+.me .qt{font-family:var(--serif);font-style:italic;font-size:13.5px;color:#cbbf9f;margin:4px 0}
+.me ul{margin:4px 0 0;padding-left:16px;font-family:var(--serif);font-size:12.5px;color:#bdb39e;line-height:1.35}
+.me .crops{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.me .crops img{max-height:74px;max-width:100%;background:#fff;cursor:zoom-in;border:1px solid var(--line)}
+.refs{font-family:var(--serif);font-size:13px;color:#cbbf9f;line-height:1.4;padding-left:16px}
+#lightbox{position:fixed;inset:0;background:rgba(5,5,4,.92);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:zoom-out}
+#lightbox img{max-width:92vw;max-height:84vh;object-fit:contain;background:#fff}#lb-cap{font-family:var(--serif);font-size:15px;margin-top:10px;color:#ddd2bb}
+.obs{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.obs-l{flex-basis:100%;font-size:10.5px;color:var(--dim)}
+.obs-g{display:flex;align-items:center;gap:3px}.obs-g b{font-family:var(--serif);font-weight:400;font-size:15px;margin-right:4px}.obs-b{background:none;border:1px solid var(--line);color:var(--dim);width:22px;height:20px;padding:0;cursor:pointer;font-size:10.5px}.obs-b:hover{border-color:var(--ochre)}.obs-b.on{background:var(--ochre);color:var(--ink);border-color:var(--ochre)}.obs-v{font-size:10px;color:#cfc5b0;margin-left:6px}
+table.lt{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}table.lt td,table.lt th{border-bottom:1px solid #221f1a;padding:2px 6px;text-align:right;font-weight:400;color:#cfc5b0}table.lt th{color:var(--dim)}table.lt td:first-child{text-align:left;font-family:var(--serif);font-size:14px}
+.dbar{display:flex;height:8px;background:var(--line);margin:3px 0 8px}.dbar i{display:block;height:100%}.dbar i.s,.legend-s i.s{background:var(--paper)}.dbar i.a,.legend-s i.a{background:var(--ochre)}.legend-s{font-size:10.5px;color:var(--dim)}.legend-s i{display:inline-block;width:10px;height:8px;margin:0 4px 0 10px}
+table.diag{border-collapse:collapse;width:100%;font-size:11px}table.diag th{font-weight:400;color:#cfc5b0;padding:2px 4px;font-size:10.5px}table.diag th span{color:var(--dim);font-size:9.5px}table.diag td{text-align:center;padding:5px 4px;border:1px solid #221f1a;color:var(--paper)}table.diag td:first-child{font-family:var(--serif);font-size:14px;border:0;text-align:left}table.diag td.na{color:var(--dim)}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.thumbs figure{margin:0}.thumbs canvas{width:100%;display:block;border:1px solid var(--line)}.thumbs figcaption{font-size:10px;color:var(--dim);text-align:center}
+.degr.five{grid-template-columns:repeat(5,1fr)}svg.bank{width:100%;height:auto;margin-bottom:8px}
+.perms.eight{grid-template-columns:repeat(8,1fr)}.pf-head{display:flex;gap:16px;align-items:flex-end;margin:10px 0}.pf-tiles{display:flex;gap:4px}.pf-tiles canvas{width:46px;image-rendering:pixelated;border:1px solid var(--line)}.pf-hist{flex:1;max-width:340px}.pf-hist svg{width:100%}
+.seq{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}.seq figure{margin:0}.seq canvas{width:100%;image-rendering:pixelated;border:1px solid var(--line)}.seq figcaption{font-size:10.5px;color:var(--dim)}
+.btn.on{border-color:var(--ochre);color:var(--ochre)}
+#err{position:fixed;left:18px;bottom:calc(var(--strip) + 10px);max-width:520px;background:#2a1410;border:1px solid var(--red);padding:8px 10px;z-index:9;font-size:11px;white-space:pre-wrap}
+@media (max-width:900px){:root{--panel:0px}#panel{width:100%;top:auto;height:48%;border-left:0;border-top:1px solid var(--line)}#stage{bottom:calc(48% + var(--strip))}#strip{right:0;bottom:48%}#langsw{right:12px}#hud{right:90px}#hud h1{font-size:20px}#empty{right:18px;bottom:calc(48% + var(--strip) + 10px)}}
+</style>
+</head>
+<body>
+<div id="hud">
+  <h1>La machine de Moles</h1>
+  <div class="sub"><span lang="fr">le critique mécanique, d’après Abraham Moles (1958–1971)</span><span lang="en">the mechanical critic, after Abraham Moles (1958–1971)</span></div>
+  <div id="state"></div>
+</div>
+<div id="langsw"><a id="curtain" href="coulisses/"><span lang="fr">derrière le rideau</span><span lang="en">behind the curtain</span></a><button data-l="fr" class="on">FR</button><button data-l="en">EN</button></div>
+
+<main id="stage" hidden></main>
+<div id="empty">
+  <div class="inner">
+    <h2><span lang="fr">Donnez-lui des images</span><span lang="en">Give it images</span></h2>
+    <p lang="fr">Déposez ici un dossier d’images, ou chargez les sept étalons. La machine apprend un répertoire de signes sur l’ensemble, puis juge chaque image : niveaux de supersignes, fenêtre d’aperception, table de valeurs, formes fantômes. Les images restent dans votre navigateur.</p>
+    <p lang="en">Drop a folder of images here, or load the seven test images. The machine learns a repertoire of signs from the whole set, then judges each image: supersign levels, apperception window, table of values, phantom forms. Your images stay in your browser.</p>
+    <div class="row"><button class="btn primary" id="b-etalons"><span lang="fr">Charger les étalons</span><span lang="en">Load the test images</span></button><button class="btn" id="b-files"><span lang="fr">Choisir des images…</span><span lang="en">Choose images…</span></button><button class="btn" id="b-folder"><span lang="fr">Choisir un dossier…</span><span lang="en">Choose a folder…</span></button></div>
+  </div>
+</div>
+<div id="strip"><button class="add" id="b-add" title="+">+</button></div>
+<input type="file" id="f-files" accept="image/*" multiple hidden>
+<input type="file" id="f-folder" webkitdirectory multiple hidden>
+
+<aside id="panel">
+  <nav id="tabbar">
+    <button data-t="machine" class="on">Machine</button>
+    <button data-t="oeuvres"><span lang="fr">Œuvres</span><span lang="en">Works</span></button>
+    <button data-t="cartes"><span lang="fr">Cartes</span><span lang="en">Maps</span></button>
+    <button data-t="methode"><span lang="fr">Méthode</span><span lang="en">Method</span></button>
+    <button data-t="notes">Notes</button>
+  </nav>
+  <div id="tabs">
+    <section class="body tab" id="t-machine">
+      <div class="runbar"><button class="btn primary" id="b-run" disabled><span lang="fr">Lancer la machine</span><span lang="en">Run the machine</span></button><button class="btn" id="b-csv" disabled>CSV</button><button class="btn" id="b-json" disabled>params.json</button></div>
+      <p id="corpus-line" style="margin:2px 0;font-size:13.5px"></p>
+
+      <h4>1 · <span lang="fr">Récepteur</span><span lang="en">Receptor</span></h4>
+      <div class="ctl"><label><span lang="fr">Fenêtre d’aperception C₀</span><span lang="en">Apperception window C₀</span></label><span class="val" id="v-cap"></span>
+        <input type="range" id="r-cap" min="20" max="400" step="5" value="100">
+        <small><span lang="fr">100 bits : borne haute de Moles (« inferior a 80 ó 100 bits », SS p. 31) <span class="tag m">MOLES</span>. 160 bits : Frank (1959). Le niveau critique et l’indice changent sans relancer.</span><span lang="en">100 bits: Moles’s upper bound (“inferior a 80 ó 100 bits”, SS p. 31) <span class="tag m">MOLES</span>. 160 bits: Frank (1959). The critical level and index update without re-running.</span></small>
+        <span style="grid-column:span 2;display:flex;gap:6px"><button class="btn" data-cap="80">80</button><button class="btn" data-cap="100">100</button><button class="btn" data-cap="160">160 · Frank</button></span>
+      </div>
+
+      <h4>2 · <span lang="fr">Esthéticien</span><span lang="en">Aesthetician</span></h4>
+      <p style="margin:0 0 4px;font-size:13.5px"><span lang="fr">Les poids αᵢ et le seuil θ sont les seuls lieux de la valeur : les mesures, elles, ne bougent pas.</span><span lang="en">The weights αᵢ and the threshold θ are the only places value lives; the measures themselves do not move.</span></p>
+      <div id="weights"></div>
+      <div id="compose"></div>
+      <div class="ctl"><label><span lang="fr">Taux de valeur θ</span><span lang="en">Value threshold θ</span></label><span class="val" id="v-thr"></span>
+        <select id="s-thr" style="grid-column:span 2"><option value="q0.75">q0.75 · quart supérieur / top quarter</option><option value="q0.5">q0.5 · médiane / median</option><option value="q0.9">q0.9</option><option value="0.5">0.50</option><option value="0.6">0.60</option></select>
+      </div>
+
+      <h4>5 · <span lang="fr">Canal sémantique</span><span lang="en">Semantic channel</span></h4>
+      <label class="toggle"><input type="checkbox" id="c-sem"><span><span lang="fr">Utiliser CLIP (ViT-B/32) pour les changements de canal et l’échelle d’iconicité.</span><span lang="en">Use CLIP (ViT-B/32) for the changes of channel and the scale of iconicity.</span><br><small style="color:var(--dim)"><span lang="fr">Télécharge une fois le modèle de vision (~170 Mo, Hugging Face), gardé ensuite en cache. Il tourne dans votre navigateur.</span><span lang="en">Downloads the vision model once (~170 MB, from Hugging Face), then keeps it cached. It runs in your browser.</span></small></span></label>
+
+      <h4><span lang="fr">Répertoire</span><span lang="en">Repertoire</span></h4>
+      <div class="ctl"><label><span lang="fr">Graine des k-moyennes</span><span lang="en">k-means seed</span></label><input type="number" id="n-seed" value="0" min="0" max="999" style="width:64px">
+        <small><span lang="fr">Le répertoire (niveaux II–IV) est appris sur tout le corpus : ajouter ou retirer une image change le répertoire, donc les jugements des autres.</span><span lang="en">The repertoire (levels II–IV) is learned from the whole corpus: adding or removing an image changes the repertoire, and so the judgements of the others.</span></small></div>
+      <div class="runbar"><button class="btn" id="b-etalons2"><span lang="fr">+ étalons</span><span lang="en">+ test images</span></button><button class="btn" id="b-clear"><span lang="fr">Vider</span><span lang="en">Clear</span></button></div>
+    </section>
+    <section class="body tab" id="t-oeuvres" hidden></section>
+    <section class="body tab map" id="t-cartes" hidden></section>
+    <section class="body tab" id="t-methode" hidden></section>
+    <section class="body tab notes" id="t-notes" hidden>
+<div lang="fr">
+<h2>La machine</h2>
+<p>Entre 1958 et 1971, Abraham Moles imagine à plusieurs reprises un « critique mécanique » : une machine qui recevrait une œuvre comme un message, la découperait en signes et en supersignes selon les seuils de la perception, mesurerait son information et sa redondance à chaque niveau, et rendrait un jugement chiffré à partir d’une table de valeurs (redondance, répétitions, éléments de symétrie). Les œuvres au-dessus d’un certain « taux de valeur » seraient gardées en mémoire ; une source aléatoire pourrait en produire de nouvelles par permutation, qui repasseraient devant le critique.</p>
+<p>Cette page construit cette machine telle que les textes la décrivent, avec ses lacunes signalées. Chaque paramètre est marqué <span class="tag m">MOLES</span> quand il vient de Moles, <span class="tag i">INTERP</span> quand c’est un choix d’interprétation. L’onglet Méthode donne les équations et les passages sources.</p>
+<h4>Mode d’emploi</h4>
+<p>Déposez des images (ou un dossier) sur la page, puis « Lancer la machine ». Cliquez une image du bandeau pour l’ouvrir sur l’établi : vues des niveaux I–IV, échelle d’aperception, table de valeurs, forme fantôme, changements de canal, permutations. Les curseurs du récepteur et de l’esthéticien modifient les jugements en direct. Les exports CSV et params.json reprennent le format de la version Python.</p>
+<h4>Fidélité</h4>
+<p>Le noyau est un portage ligne à ligne de la version Python (dossier <code>python/</code> du dépôt). Sur les étalons, le champ perceptif est identique au pixel près au rééchantillonnage Lanczos de PIL ; le niveau I, les symétries, les répétitions, l’autocorrélation, la pente spectrale et le bruit donnent les mêmes valeurs. Les niveaux II–IV dépendent d’un tirage de k-moyennes : leurs valeurs restent dans la dispersion que la version Python montre elle-même d’une graine à l’autre. Les plongements CLIP (modèle fp16 dans le navigateur) coïncident avec ceux du modèle fp32 (cosinus 1,0000).</p>
+<p>La version web va plus loin que la version Python, après relecture des textes de Moles (« Art et ordinateur », 1970 ; l’article sur les supersignes du <i>Boletín</i> de Madrid, 1970 ; <i>Information Theory and Esthetic Perception</i> ; « The informational approach », 1978 ; « Image et communication visuelle », 1976) : ordre proche, lointain et total, et spectre d’ordre ; interaction des niveaux ; information esthétique comme champ de dispersion ; valeur globale composée par niveaux ; redondance perçue par l’observateur ; matrice de diagnostic ; banc de filtres, masquage et changement d’échelle ; machine à voir sur une séquence ; distinction entre esthétique appliquée (3ᵉ attitude, deux mémoires) et art permutationnel (5ᵉ attitude, exploration exhaustive). Chaque ajout est décrit, avec ses sources, dans l’onglet Méthode.</p>
+<h4>Ce qui reste hors de portée</h4>
+<p>Moles définit le bruit par l’intention de l’émetteur, la redondance observée par un observateur, l’optimum sans chiffre : la machine leur substitue des approximations, données comme telles. Le canal sémantique confie le « sens » à un modèle entraîné sur des images et des légendes du web ; ce qu’il mesure est la lecture de CLIP, non celle d’un spectateur.</p>
+<h4>Vie privée</h4>
+<p>Les images ne quittent pas votre ordinateur : tout le calcul a lieu dans un <i>worker</i> du navigateur. Seuls le modèle CLIP (Hugging Face) et le moteur ONNX (jsDelivr) sont téléchargés, et seulement si le canal sémantique est activé.</p>
+<h4>Voir aussi</h4>
+<p><a href="https://tourlumiere.github.io/tourlumiere/">La Tour Lumière Cybernétique</a> et <a href="https://tourlumiere.github.io/tourlumiere/ville/">la ville cybernétique</a>, d’après Nicolas Schöffer.</p>
+</div>
+<div lang="en">
+<h2>The machine</h2>
+<p>Between 1958 and 1971 Abraham Moles repeatedly imagined a “mechanical critic”: a machine that would receive a work as a message, cut it into signs and supersigns according to the thresholds of perception, measure its information and redundancy at each level, and return a numerical judgement from a table of values (redundancy, repetitions, symmetry elements). Works above a certain “rate of value” would be kept in memory; a random source could produce new ones by permutation, which would go back before the critic.</p>
+<p>This page builds that machine as the texts describe it, with its gaps marked. Each parameter is tagged <span class="tag m">MOLES</span> when it comes from Moles and <span class="tag i">INTERP</span> when it is an interpretive choice. The Method tab gives the equations and the source passages.</p>
+<h4>How to use it</h4>
+<p>Drop images (or a folder) onto the page, then “Run the machine”. Click an image in the strip to open it on the bench: views of levels I–IV, the apperception ladder, the table of values, the phantom form, the changes of channel, permutations. The receptor and aesthetician sliders change the judgements live. The CSV and params.json exports follow the format of the Python version.</p>
+<h4>Fidelity</h4>
+<p>The core is a line-by-line port of the Python version (the <code>python/</code> folder of the repository). On the test images the perceptual field matches PIL’s Lanczos resampling pixel for pixel; level I, symmetries, repetitions, autocorrelation, spectral slope and noise give the same values. Levels II–IV depend on a k-means draw: their values stay within the spread the Python version shows itself from one seed to another. The CLIP embeddings (fp16 model in the browser) match the fp32 model’s (cosine 1.0000).</p>
+<p>The web version goes further than the Python one, after a rereading of Moles’s texts (“Art et ordinateur”, 1970; the supersign article in the Madrid <i>Boletín</i>, 1970; <i>Information Theory and Esthetic Perception</i>; “The informational approach”, 1978; “Image et communication visuelle”, 1976): near, far and total order, and the spectrum of order; interaction of levels; aesthetic information as a field of dispersion; global value composed over levels; redundancy perceived by the observer; the diagnostic matrix; the filter bank, masking and change of scale; the seeing machine over a sequence; the distinction between applied aesthetics (3rd attitude, two memories) and permutational art (5th attitude, exhaustive exploration). Each addition is described, with its sources, in the Method tab.</p>
+<h4>What stays out of reach</h4>
+<p>Moles defines noise by the sender’s intention, observed redundancy by an observer, and the optimum without a number: the machine substitutes approximations for these, labelled as such. The semantic channel hands “meaning” to a model trained on web images and captions; what it measures is CLIP’s reading, not a viewer’s.</p>
+<h4>Privacy</h4>
+<p>Images never leave your computer: all computation happens in a browser worker. Only the CLIP model (Hugging Face) and the ONNX engine (jsDelivr) are downloaded, and only if the semantic channel is switched on.</p>
+<h4>See also</h4>
+<p><a href="https://tourlumiere.github.io/tourlumiere/">The Tour Lumière Cybernétique</a> and <a href="https://tourlumiere.github.io/tourlumiere/ville/">the cybernetic city</a>, after Nicolas Schöffer.</p>
+</div>
+<h4><span lang="fr">Sources</span><span lang="en">Sources</span></h4>
+<ul class="refs">
+<li>Moles, <i>Théorie de l’information et perception esthétique</i> (Flammarion, 1958); trans. <i>Information Theory and Esthetic Perception</i> (Univ. of Illinois Press, 1966) [ITEP].</li>
+<li>Moles, “La mentalidad coordinadora y la aplicación de la teoría de los supersignos en estética”, <i>Boletín del Centro de Cálculo de la Universidad de Madrid</i> 11 (1970), pp. 29–41 [SS].</li>
+<li>Moles, “The informational approach”, in M. Dufrenne et al., <i>Main Trends in Aesthetics and the Sciences of Art</i> (1978), pp. 676–689.</li>
+<li>Moles, “Image et communication visuelle”, <i>Communications</i> (1976).</li>
+<li>Moles, “Art et ordinateur”, <i>Communication et langages</i> 7 (1970): 24–33 [AO].</li>
+<li>Moles, <i>L’image, communication fonctionnelle</i> (Casterman, 1981).</li>
+<li>Nake, “Information Aesthetics: An heroic experiment”, <i>Journal of Mathematics and the Arts</i> 6, nos. 2–3 (2012): 65–75.</li>
+<li>Bell, “Cybernetics, listening, and sound-studio phenomenotechnique in Abraham Moles’s <i>Théorie de l’information et perception esthétique</i> (1958)”, <i>Resonance</i> 2, no. 4 (2021).</li>
+<li>Shannon, “A Mathematical Theory of Communication”, <i>Bell System Technical Journal</i> 27 (1948).</li>
+<li>Radford et al., “Learning Transferable Visual Models From Natural Language Supervision” (CLIP, 2021).</li>
+</ul>
+<p style="font-size:13px;color:var(--dim)">Ben Pulver · <a href="https://github.com/tourlumiere/tourlumiere/tree/main/moles">code</a></p>
+    </section>
+  </div>
+</aside>
+<div id="lightbox" hidden><img alt=""><div id="lb-cap"></div></div>
+<div id="err" hidden></div>
+<script src="js/critic.js?v=3"></script>
+<script src="js/methode.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>

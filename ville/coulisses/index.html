@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derrière le rideau · Behind the curtain — The cybernetic city</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0c0a;--ink2:#171512;--line:#2e2a24;--paper:#efe6d2;--dim:#8c8577;--ochre:#e2a03f;--red:#d4553f;--green:#6f8f6a;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'EB Garamond',Garamond,serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--serif)}
+body.en [lang=fr],body:not(.en) [lang=en]{display:none!important}
+a{color:var(--ochre)}
+header{padding:22px 28px 10px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+header h1{font-weight:400;font-size:30px;letter-spacing:.05em;text-transform:uppercase;margin:0}
+header .sub{font-style:italic;font-size:17px;color:#cbbf9f}
+header .back{margin-left:auto;font-family:var(--mono);font-size:12px}
+#langsw{display:flex;border:1px solid var(--line)}#langsw button{background:none;border:0;color:var(--dim);font:11px var(--mono);letter-spacing:.08em;padding:3px 8px;cursor:pointer}#langsw button.on{color:var(--ink);background:var(--paper)}
+main{max-width:1160px;margin:0 auto;padding:10px 28px 60px}
+h2{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);margin:34px 0 10px;border-top:1px solid var(--line);padding-top:12px}
+p,li{font-size:17px;line-height:1.45;color:#e6dcc6}
+ul{padding-left:20px}li{margin:4px 0}
+.lede{font-size:19px;max-width:880px}
+.flow{border:1px solid var(--line);background:#100f0c;padding:10px;overflow-x:auto}
+.flow svg{width:100%;min-width:900px;height:auto;display:block}
+.flow .col{font-family:var(--mono);font-size:11px;letter-spacing:.12em;fill:#e2a03f;text-transform:uppercase}
+.flow .bt{font-family:var(--serif);font-size:14px;fill:#efe6d2}.flow .bs{font-family:var(--mono);font-size:9.5px;fill:#a79e8c}.flow .al{font-family:var(--mono);font-size:9.5px;fill:#bfb5a0}
+.org{border-left:2px solid var(--line);padding:2px 0 2px 14px;margin:14px 0}
+.org.war{border-left-color:var(--red)}.org h3{font-weight:400;font-size:20px;margin:0}.org .role{font-style:italic;color:#cbbf9f;margin:2px 0 4px;font-size:16px}
+.org ul{margin:4px 0}.org li{font-size:16px}.deg{font-family:var(--mono);font-size:12px;color:#e6dcc6;background:#1b1813;border:1px solid var(--line);padding:5px 8px;margin:4px 0 6px;line-height:1.45}
+.src{font-family:var(--mono);font-size:11px;color:var(--dim)}.src a{color:#b8a27a}
+table{border-collapse:collapse;width:100%;font-size:15.5px}td,th{border-bottom:1px solid #221f1a;padding:6px 8px;text-align:left;vertical-align:top}th{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.note{font-size:15px;color:var(--dim);font-style:italic}
+code{font-family:var(--mono);font-size:.85em}
+</style></head>
+<body>
+<header><h1><span lang="fr">Derrière le rideau</span><span lang="en">Behind the curtain</span></h1><span class="sub">La ville cybernétique · <span lang="fr">reconstruction numérique critique</span><span lang="en">critical digital reconstruction</span></span>
+<a class="back" href="../"><span lang="fr">← retour à la reconstruction</span><span lang="en">← back to the reconstruction</span></a>
+<div id="langsw"><button data-l="fr">FR</button><button data-l="en">EN</button></div></header>
+<main><div lang="fr"><p class="lede">Cette page lève le rideau sur une reconstruction numérique critique : ce qui a été donné à la machine, ce qu’elle a décidé seule, où les données circulent, et à quelles organisations ce travail est attaché, y compris celles qui servent la guerre et la surveillance.</p>
+<p>Une ville imaginée d’après <i>La Ville cybernétique</i> de Schöffer (1969), dont les habitants suivent les « trois tiers » et dont le cerveau central règle cinq topologies à partir de données parisiennes.</p>
+<h2>Schéma des flux</h2><div class="flow"><svg viewBox="0 0 1100 520" role="img" aria-label="flow chart">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c8577"/></marker></defs>
+<text x="20" y="22" class="col">1 · Sources</text>
+<text x="250" y="22" class="col">2 · Fabrication</text>
+<text x="520" y="22" class="col">3 · Publication</text>
+<text x="700" y="22" class="col">4 · Consultation</text>
+<text x="870" y="22" class="col">5 · Appelé à l’affichage</text>
+<rect x="20" y="60" width="190" height="62" rx="2" fill="#15130f" stroke="#e2a03f" stroke-width="1.6"/>
+<text x="28" y="77" class="bt">Archives et textes</text>
+<text x="28" y="92" class="bs">livres, revues, scans,</text>
+<text x="28" y="105" class="bs">mon code antérieur</text>
+<rect x="20" y="150" width="190" height="62" rx="2" fill="#15130f" stroke="#e2a03f" stroke-width="1.6"/>
+<text x="28" y="167" class="bt">Mes consignes</text>
+<text x="28" y="182" class="bs">demandes, critiques,</text>
+<text x="28" y="195" class="bs">corrections</text>
+<rect x="250" y="60" width="210" height="62" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="258" y="77" class="bt">Claude · Anthropic</text>
+<text x="258" y="92" class="bs">modèle de langage ; lit,</text>
+<text x="258" y="105" class="bs">rédige le code, choisit</text>
+<circle cx="451" cy="69" r="4" fill="#d4553f"/>
+<rect x="250" y="150" width="210" height="62" rx="2" fill="#15130f" stroke="#4a4336" stroke-width="1"/>
+<text x="258" y="167" class="bt">Espace de travail</text>
+<text x="258" y="182" class="bs">machine virtuelle d’Anthropic :</text>
+<text x="258" y="195" class="bs">code, tests, captures</text>
+<rect x="250" y="240" width="210" height="50" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="258" y="257" class="bt">Calcul : AWS, Google</text>
+<text x="258" y="272" class="bs">fournisseurs d’Anthropic</text>
+<circle cx="451" cy="249" r="4" fill="#d4553f"/>
+<rect x="250" y="312" width="210" height="50" rx="2" fill="#15130f" stroke="#4a4336" stroke-width="1"/>
+<text x="258" y="329" class="bt">Recherche web</text>
+<text x="258" y="344" class="bs">vérification des sources</text>
+<rect x="520" y="60" width="150" height="62" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="528" y="77" class="bt">GitHub · Microsoft</text>
+<text x="528" y="92" class="bs">dépôt public</text>
+<text x="528" y="105" class="bs">du code</text>
+<circle cx="661" cy="69" r="4" fill="#d4553f"/>
+<rect x="520" y="150" width="150" height="62" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="528" y="167" class="bt">GitHub Pages</text>
+<text x="528" y="182" class="bs">sert les pages,</text>
+<text x="528" y="195" class="bs">voit les IP</text>
+<circle cx="661" cy="159" r="4" fill="#d4553f"/>
+<rect x="700" y="105" width="140" height="80" rx="2" fill="#15130f" stroke="#efe6d2" stroke-width="1"/>
+<text x="708" y="122" class="bt">Navigateur</text>
+<text x="708" y="137" class="bs">du visiteur ;</text>
+<text x="708" y="150" class="bs">calcule localement</text>
+<rect x="880" y="62" width="200" height="28" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="888" y="79" class="bt">Google (Fonts)</text>
+<circle cx="1071" cy="71" r="4" fill="#d4553f"/>
+<path d="M840,145 C859.0,145 859.0,76 878,76" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="96" width="200" height="28" rx="2" fill="#15130f" stroke="#4a4336" stroke-width="1"/>
+<text x="888" y="113" class="bt">Cloudflare (cdnjs)</text>
+<path d="M840,145 C859.0,145 859.0,110 878,110" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="130" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="147" class="bt">Open-Meteo</text>
+<path d="M840,145 C859.0,145 859.0,144 878,144" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="164" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="181" class="bt">Ville de Paris · Open Data</text>
+<path d="M840,145 C859.0,145 859.0,178 878,178" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="198" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="215" class="bt">Santé publique France</text>
+<path d="M840,145 C859.0,145 859.0,212 878,212" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="232" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="249" class="bt">Île-de-France Mobilités (PRIM)</text>
+<path d="M840,145 C859.0,145 859.0,246 878,246" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="266" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="283" class="bt">EMSC</text>
+<path d="M840,145 C859.0,145 859.0,280 878,280" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="300" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="317" class="bt">Frankfurter (BCE)</text>
+<path d="M840,145 C859.0,145 859.0,314 878,314" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="334" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="351" class="bt">Wikimedia</text>
+<path d="M840,145 C859.0,145 859.0,348 878,348" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="368" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="385" class="bt">Bluesky</text>
+<path d="M840,145 C859.0,145 859.0,382 878,382" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M210,91 C229.0,91 229.0,91 248,91" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M210,181 C229.0,181 229.0,101 248,101" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M250,112 C231.0,112 231.0,175 212,175" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<text x="20" y="232" class="al">→ textes, scans, consignes</text>
+<text x="20" y="245" class="al">← questions, brouillons</text>
+<path d="M355,122 C355.0,122 355.0,148 355,148" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M355,212 C355.0,212 355.0,238 355,238" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M460,181 C489.0,181 489.0,91 518,91" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="466" y="196" class="al">code</text><text x="466" y="208" class="al">poussé</text>
+<path d="M595,122 C595.0,122 595.0,148 595,148" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M670,181 C684.0,181 684.0,145 698,145" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="676" y="200" class="al" text-anchor="start">HTML, JS</text>
+<rect x="520" y="250" width="160" height="62" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="528" y="267" class="bt">Palantir · IL6</text>
+<text x="528" y="282" class="bs">même modèle, autres</text>
+<text x="528" y="295" class="bs">usagers : défense</text>
+<circle cx="671" cy="259" r="4" fill="#d4553f"/>
+<path d="M460,112 C500,140 470,250 518,281" fill="none" stroke="#d4553f" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+<text x="858" y="424" class="al" text-anchor="middle">requête : IP, heure, page</text>
+<text x="858" y="437" class="al" text-anchor="middle">réponse : données, fichiers</text>
+<path d="M300,60 C300,36 420,36 420,58" fill="none" stroke="#d4553f" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+<text x="360" y="40" class="al" text-anchor="middle" fill="#d4553f">entraînement ? selon les réglages</text>
+<rect x="20" y="468" width="14" height="10" fill="none" stroke="#d4553f" stroke-width="1.6"/><text x="40" y="477" class="bs">l’organisation a des liens documentés (ne mesure pas la part de ce travail)</text>
+<rect x="529.0" y="468" width="14" height="10" fill="none" stroke="#6f8f6a" stroke-width="1.6"/><text x="549.0" y="477" class="bs">service public ou associatif</text>
+<rect x="746.6" y="468" width="14" height="10" fill="none" stroke="#e2a03f" stroke-width="1.6"/><text x="766.6" y="477" class="bs">ce qui vient de moi</text>
+<rect x="908.4000000000001" y="468" width="14" height="10" fill="none" stroke="#4a4336" stroke-width="1.6"/><text x="928.4000000000001" y="477" class="bs">infrastructure, aucun lien relevé ici</text>
+</svg></div>
+<p class="note">Le schéma est dessiné à la main en SVG : aucun service de diagrammes n’est appelé pour l’afficher.</p>
+<h2>Sources et jeux de données</h2><ul><li><b>Sources de la reconstruction</b> : Schöffer, <i>La Ville cybernétique</i> (Tchou, 1969), pp. 130–205 et planches (PDF fourni).</li>
+<li><b>Données en direct</b> :<ul><li>Open-Meteo — météo : rayonnement, température, humidité, vents à 10–180 m, prévision</li><li>Ville de Paris · Open Data — comptages routiers permanents (~2 970 capteurs), Vélib’</li><li>Santé publique France — passages aux urgences, Île-de-France</li><li>Île-de-France Mobilités (PRIM) — messages de perturbation (clé optionnelle)</li><li>EMSC — séismes des dernières 24 h</li><li>Frankfurter (BCE) — cours EUR/USD</li><li>Wikimedia — modifications et consultations de Wikipédia</li><li>Bluesky — messages publics</li></ul></li>
+</ul>
+<h2>Où sont allées les données</h2><ul>
+<li><b>Fabrication</b> : mes textes, scans, fichiers et consignes ont été envoyés à Anthropic, traités sur ses serveurs et dans une machine virtuelle de son nuage ; certains fichiers ont été copiés depuis mon ordinateur par l’application de bureau. Leur conservation et leur éventuel usage pour l’entraînement dépendent des réglages du compte (« Aider à améliorer Claude »), que cette page ne peut pas vérifier.</li>
+<li><b>Publication</b> : le code a été poussé de cette machine virtuelle vers un dépôt public de GitHub (Microsoft). Tout le monde peut le lire et le copier, y compris les robots qui moissonnent le web.</li>
+<li><b>Consultation</b> : Comme pour la tour : seules les requêtes elles-mêmes (adresse IP, heure, page d’origine) quittent le navigateur.</li></ul>
+<h2>Ce que le modèle a choisi sans consigne explicite</h2>
+<p class="note">Liste reconstituée à partir de la conversation de travail et des commentaires du code ; elle est sans doute incomplète. « Sans consigne » ne veut pas dire « contre mon avis » : ces choix étaient délégués, souvent sans que je les voie.</p><ul>
+<li>Le plan entier : seize bandes de 500 cellules, la place de chaque centre. Le livre donne les éléments et leurs règles, non un plan.</li><li>Un point pour dix habitants ; les catégories d’habitants et leurs horaires tirés des « trois tiers » (p. 133), y compris les équipes du soir.</li><li>Le modèle de « tonus » (contraction/décontraction, pp. 137–138) et toutes ses constantes.</li><li>Le réseau routier et le calcul des trajets (Dijkstra), l’hélibus entre les toits.</li><li>Le dessin des bâtiments que le livre ne montre pas : école, centre agricole, C.C.C., restaurants.</li><li>Le poids des votes et les consignes du cerveau ; la traduction des données parisiennes en lumière, climat et rythmes.</li><li>Le mode de navigation de type carte, après votre remarque ; sa mise en œuvre est celle du modèle.</li>
+<li>Pourquoi : le modèle comble ce que le texte ou la consigne laisse ouvert en choisissant l’option la plus probable, la plus « lisse » ou la plus fonctionnelle. Ce penchant vers la solution qui marche est précisément ce que ces reconstructions doivent rendre visible.</li></ul>
+<h2>Organisations et liens avec la guerre ou la surveillance</h2>
+<p class="note">Faits datés et sourcés, vérifiés en novembre 2026. Un lien indirect est signalé comme tel.</p>
+<div class="org war"><h3>Anthropic (Claude)</h3><div class="role">A écrit le code, au fil d’une conversation avec moi ; a reçu tous mes textes, scans, consignes et retours.</div><div class="deg">Implication : directe et matérielle, mais petite. Mon abonnement paie Anthropic et le modèle a fait le travail ; mes conversations ne nourrissent l’entraînement que si le réglage est activé. Rien de ce travail n’atteint les usages militaires décrits ci-dessous.</div><ul><li>Nov. 2024 : partenariat avec Palantir et Amazon Web Services pour mettre Claude à la disposition des agences de renseignement et de défense américaines, dans l’environnement classifié IL6 de Palantir. <span class="src">— <a href="https://techcrunch.com/2024/11/07/anthropic-teams-up-with-palantir-and-aws-to-sell-its-ai-to-defense-customers">TechCrunch, 7 Nov 2024</a> ; <a href="https://www.businesswire.com/news/home/20241107699415/en">Business Wire (Palantir/Anthropic release), 7 Nov 2024</a></span></li><li>Juil. 2025 : contrat du Chief Digital and AI Office du Pentagone, plafond de 200 M$, pour des « flux de travail agentiques » militaires (attribué aussi à Google, OpenAI et xAI). <span class="src">— <a href="https://www.ai.mil/News/PR-View/Article/4242822/cdao-announces-partnerships-with-frontier-ai-companies-to-address-national-secu/">CDAO (U.S. Department of Defense), 14 Jul 2025</a></span></li><li>Janv.–mars 2026 : selon le Wall Street Journal, Claude, via Palantir, a servi pendant l’opération qui a capturé Nicolás Maduro, puis au Central Command pour des évaluations de renseignement et l’identification de cibles lors des frappes sur l’Iran. Anthropic n’a pas commenté d’opération précise. <span class="src">— <a href="https://www.axios.com/2026/02/13/anthropic-claude-maduro-raid-pentagon">Axios, 13 Feb 2026 (reporting the Wall Street Journal)</a> ; <a href="https://www.bloomberg.com/opinion/articles/2026-03-04/iran-strikes-anthropic-claude-ai-helped-us-attack-but-how-exactly">Bloomberg Opinion, 4 Mar 2026 (reporting the Wall Street Journal)</a></span></li><li>Mars 2026 : après le refus d’Anthropic de lever ses restrictions sur la surveillance de masse intérieure et les armes entièrement autonomes, le Pentagone la déclare « risque pour la chaîne d’approvisionnement ». Un juge fédéral juge la mesure illégale (août 2026) ; la cour d’appel du district de Columbia la maintient, 2 contre 1 (sept. 2026). <span class="src">— <a href="https://www.npr.org/2026/03/06/g-s1-112713/pentagon-labels-ai-company-anthropic-a-supply-chain-risk">NPR, 6 Mar 2026</a> ; <a href="https://edition.cnn.com/2026/08/27/tech/anthropic-pentagon-supply-chain-risk-unlawful-hnk">CNN, 27 Aug 2026</a> ; <a href="https://www.washingtonpost.com/business/2026/09/25/anthropic-supply-chain-risk-lawsuit-pentagon/e901c6b0-b900-11f1-94cb-d3d8f22a8c8b_story.html">Washington Post, 25 Sep 2026</a></span></li></ul></div><div class="org war"><h3>Amazon Web Services</h3><div class="role">Investisseur d’Anthropic et l’un de ses fournisseurs de calcul ; héberge l’environnement de Palantir où Claude sert la défense.</div><div class="deg">Implication : indirecte et négligeable — une fraction de ce que je paie à Anthropic part en calcul chez Amazon et Google.</div><ul><li>Lien direct avec ce travail : principal fournisseur de nuage et partenaire d’entraînement d’Anthropic (projet Rainier) ; Google lui fournit aussi des TPU ; tous deux sont investisseurs. <span class="src">— <a href="https://www.anthropic.com/news/google-broadcom-partnership-compute">Anthropic, 2026</a> ; <a href="https://www.constellationr.com/index%2ephp/insights/news/anthropic-use-google-cloud-tpus-it-diversifies-capacity">Constellation Research, Oct 2025</a></span></li><li>Héberge le système de gestion des dossiers de Palantir pour l’ICE (police de l’immigration américaine). <span class="src">— <a href="https://www.technologyreview.com/2018/10/22/139639/amazon-is-the-invisible-backbone-behind-ices-immigration-crackdown/">MIT Technology Review, 22 Oct 2018</a></span></li><li>Projet Nimbus (2021, avec Google, 1,2 Md$) : nuage et outils d’IA pour le gouvernement et l’armée israéliens ; des fabricants d’armes d’État sont tenus d’y recourir. <span class="src">— <a href="https://theintercept.com/2024/05/01/google-amazon-nimbus-israel-weapons-arms-gaza/">The Intercept, 1 May 2024</a> ; <a href="https://theintercept.com/2024/12/02/google-project-nimbus-ai-israel/">The Intercept, 2 Dec 2024</a></span></li></ul></div><div class="org war"><h3>Palantir</h3><div class="role">Ne touche pas ce travail directement : c’est par Palantir que Claude entre dans les opérations militaires et de renseignement.</div><div class="deg">Implication : aucune relation matérielle ; seul le modèle est commun.</div><ul><li>Plateformes de défense et de renseignement ; système d’enquête de l’ICE. <span class="src">— <a href="https://www.businesswire.com/news/home/20241107699415/en">Business Wire (Palantir/Anthropic release), 7 Nov 2024</a> ; <a href="https://www.technologyreview.com/2018/10/22/139639/amazon-is-the-invisible-backbone-behind-ices-immigration-crackdown/">MIT Technology Review, 22 Oct 2018</a></span></li></ul></div><div class="org war"><h3>Microsoft · GitHub</h3><div class="role">GitHub (Microsoft) héberge le code et sert les pages publiques (GitHub Pages) ; voit l’adresse IP de chaque visiteur.</div><div class="deg">Implication : hébergement gratuit, aucun argent versé ; GitHub reçoit le code et les journaux de requêtes des visiteurs.</div><ul><li>Août–sept. 2025 : enquête du Guardian, de +972 et de Local Call : l’Unité 8200 israélienne stockait sur Azure des enregistrements d’appels de Palestiniens. Microsoft coupe une partie des services à l’unité en septembre 2025. <span class="src">— <a href="https://www.cbsnews.com/news/microsoft-blocks-israel-services-mass-surveillance-palestinians">CBS News, Sep 2025</a> ; <a href="https://www.nbcnews.com/tech/tech-news/microsoft-ends-israel-military-units-access-cloud-service-rcna233723">NBC News, Sep 2025</a></span></li><li>2019 : GitHub renouvelle un contrat avec l’ICE malgré les protestations et démissions de salariés. <span class="src">— <a href="https://fortune.com/2019/10/10/microsoft-employees-end-github-ice-contract/">Fortune / Bloomberg, 10 Oct 2019</a></span></li></ul></div><div class="org war"><h3>Google (Fonts)</h3><div class="role">Sert les polices EB Garamond et IBM Plex Mono ; voit l’adresse IP de chaque visiteur et la page d’origine.</div><div class="deg">Implication : incidente — voit les adresses IP des visiteurs, rien de plus ; aucun paiement.</div><ul><li>Projet Nimbus (avec Amazon). <span class="src">— <a href="https://theintercept.com/2024/05/01/google-amazon-nimbus-israel-weapons-arms-gaza/">The Intercept, 1 May 2024</a> ; <a href="https://theintercept.com/2024/12/02/google-project-nimbus-ai-israel/">The Intercept, 2 Dec 2024</a></span></li><li>Contrat CDAO du Pentagone, plafond de 200 M$ (2025). <span class="src">— <a href="https://www.ai.mil/News/PR-View/Article/4242822/cdao-announces-partnerships-with-frontier-ai-companies-to-address-national-secu/">CDAO (U.S. Department of Defense), 14 Jul 2025</a></span></li></ul></div><div class="org "><h3>Cloudflare (cdnjs)</h3><div class="role">Sert three.js, Leaflet et MapLibre ; voit l’adresse IP des visiteurs.</div><p class="note">Aucun lien avec la guerre ou la surveillance relevé dans cette recherche. C’est une absence de résultat, non un certificat.</p></div>
+<h2>Dans quelle mesure ce travail est-il impliqué ?</h2>
+<p>Proximité n’est pas complicité. Voici une estimation proportionnée, du plus au moins matériel.</p><table><tr><th>Degré</th><th>Qui</th><th>Par quoi</th></tr>
+<tr><td>Matériel, mais petit</td><td>Anthropic</td><td>mon abonnement ; le travail du modèle ; mes conversations, seulement si le réglage d’entraînement est activé. Une part négligeable de son chiffre d’affaires.</td></tr><tr><td>Indirect, négligeable</td><td>Amazon, Google</td><td>une fraction de ce que je paie à Anthropic part en calcul chez eux.</td></tr><tr><td>Hébergement gratuit</td><td>Microsoft (GitHub)</td><td>aucun argent ; reçoit le code et les journaux des visiteurs.</td></tr><tr><td>Incident</td><td>Google Fonts, Cloudflare</td><td>voient les adresses IP des visiteurs, rien de plus.</td></tr><tr><td>Aucun lien matériel</td><td>Palantir</td><td>seul le modèle est commun.</td></tr></table>
+<h2>Ce que ce travail ne fait pas</h2><ul>
+<li>Il ne fournit ni données, ni outils, ni argent à une armée ou à un service de surveillance.</li><li>Son code est une fraction infime de tout corpus d’entraînement ; il n’améliore pas de manière mesurable les modèles utilisés en opération.</li><li>Il ne collecte rien sur ses visiteurs ; les services tiers voient ce que voit tout site web ordinaire.</li></ul>
+<h2>Ce qui reste vrai</h2><ul>
+<li>Le travail dépend d’une chaîne d’entreprises dont plusieurs servent la guerre et la surveillance ; il n’existe pas, aujourd’hui, de chaîne équivalente qui en soit exempte.</li><li>Utiliser ces outils les normalise, à petite échelle, dans la recherche en histoire de l’art.</li><li>Historiquement, la cybernétique que ces pages reconstruisent est issue en partie de la recherche militaire de guerre ; c’est un lien de sujet, non une implication.</li></ul></div><div lang="en"><p class="lede">This page lifts the curtain on a critical digital reconstruction: what was given to the machine, what it decided on its own, where the data travels, and which organisations this work is attached to, including those that serve war and surveillance.</p>
+<p>A city imagined after Schöffer’s <i>La Ville cybernétique</i> (1969), whose inhabitants follow the “three thirds” and whose central brain sets five topologies from Paris data.</p>
+<h2>Flow chart</h2><div class="flow"><svg viewBox="0 0 1100 520" role="img" aria-label="flow chart">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c8577"/></marker></defs>
+<text x="20" y="22" class="col">1 · Sources</text>
+<text x="250" y="22" class="col">2 · Making</text>
+<text x="520" y="22" class="col">3 · Publishing</text>
+<text x="700" y="22" class="col">4 · Viewing</text>
+<text x="870" y="22" class="col">5 · Called at viewing time</text>
+<rect x="20" y="60" width="190" height="62" rx="2" fill="#15130f" stroke="#e2a03f" stroke-width="1.6"/>
+<text x="28" y="77" class="bt">Archives and texts</text>
+<text x="28" y="92" class="bs">books, magazines, scans,</text>
+<text x="28" y="105" class="bs">my earlier code</text>
+<rect x="20" y="150" width="190" height="62" rx="2" fill="#15130f" stroke="#e2a03f" stroke-width="1.6"/>
+<text x="28" y="167" class="bt">My directions</text>
+<text x="28" y="182" class="bs">requests, critiques,</text>
+<text x="28" y="195" class="bs">corrections</text>
+<rect x="250" y="60" width="210" height="62" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="258" y="77" class="bt">Claude · Anthropic</text>
+<text x="258" y="92" class="bs">language model; reads,</text>
+<text x="258" y="105" class="bs">writes the code, chooses</text>
+<circle cx="451" cy="69" r="4" fill="#d4553f"/>
+<rect x="250" y="150" width="210" height="62" rx="2" fill="#15130f" stroke="#4a4336" stroke-width="1"/>
+<text x="258" y="167" class="bt">Workspace</text>
+<text x="258" y="182" class="bs">Anthropic virtual machine:</text>
+<text x="258" y="195" class="bs">code, tests, screenshots</text>
+<rect x="250" y="240" width="210" height="50" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="258" y="257" class="bt">Compute: AWS, Google</text>
+<text x="258" y="272" class="bs">Anthropic’s providers</text>
+<circle cx="451" cy="249" r="4" fill="#d4553f"/>
+<rect x="250" y="312" width="210" height="50" rx="2" fill="#15130f" stroke="#4a4336" stroke-width="1"/>
+<text x="258" y="329" class="bt">Web search</text>
+<text x="258" y="344" class="bs">checking sources</text>
+<rect x="520" y="60" width="150" height="62" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="528" y="77" class="bt">GitHub · Microsoft</text>
+<text x="528" y="92" class="bs">public code</text>
+<text x="528" y="105" class="bs">repository</text>
+<circle cx="661" cy="69" r="4" fill="#d4553f"/>
+<rect x="520" y="150" width="150" height="62" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="528" y="167" class="bt">GitHub Pages</text>
+<text x="528" y="182" class="bs">serves the pages,</text>
+<text x="528" y="195" class="bs">sees IPs</text>
+<circle cx="661" cy="159" r="4" fill="#d4553f"/>
+<rect x="700" y="105" width="140" height="80" rx="2" fill="#15130f" stroke="#efe6d2" stroke-width="1"/>
+<text x="708" y="122" class="bt">Visitor’s browser</text>
+<text x="708" y="137" class="bs">computes</text>
+<text x="708" y="150" class="bs">locally</text>
+<rect x="880" y="62" width="200" height="28" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="888" y="79" class="bt">Google (Fonts)</text>
+<circle cx="1071" cy="71" r="4" fill="#d4553f"/>
+<path d="M840,145 C859.0,145 859.0,76 878,76" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="96" width="200" height="28" rx="2" fill="#15130f" stroke="#4a4336" stroke-width="1"/>
+<text x="888" y="113" class="bt">Cloudflare (cdnjs)</text>
+<path d="M840,145 C859.0,145 859.0,110 878,110" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="130" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="147" class="bt">Open-Meteo</text>
+<path d="M840,145 C859.0,145 859.0,144 878,144" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="164" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="181" class="bt">Ville de Paris · Open Data</text>
+<path d="M840,145 C859.0,145 859.0,178 878,178" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="198" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="215" class="bt">Santé publique France</text>
+<path d="M840,145 C859.0,145 859.0,212 878,212" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="232" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="249" class="bt">Île-de-France Mobilités (PRIM)</text>
+<path d="M840,145 C859.0,145 859.0,246 878,246" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="266" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="283" class="bt">EMSC</text>
+<path d="M840,145 C859.0,145 859.0,280 878,280" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="300" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="317" class="bt">Frankfurter (BCE)</text>
+<path d="M840,145 C859.0,145 859.0,314 878,314" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="334" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="351" class="bt">Wikimedia</text>
+<path d="M840,145 C859.0,145 859.0,348 878,348" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="880" y="368" width="200" height="28" rx="2" fill="#15130f" stroke="#6f8f6a" stroke-width="1"/>
+<text x="888" y="385" class="bt">Bluesky</text>
+<path d="M840,145 C859.0,145 859.0,382 878,382" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M210,91 C229.0,91 229.0,91 248,91" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M210,181 C229.0,181 229.0,101 248,101" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M250,112 C231.0,112 231.0,175 212,175" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<text x="20" y="232" class="al">→ texts, scans, directions</text>
+<text x="20" y="245" class="al">← questions, drafts</text>
+<path d="M355,122 C355.0,122 355.0,148 355,148" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M355,212 C355.0,212 355.0,238 355,238" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M460,181 C489.0,181 489.0,91 518,91" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="466" y="196" class="al">code</text><text x="466" y="208" class="al">pushed</text>
+<path d="M595,122 C595.0,122 595.0,148 595,148" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M670,181 C684.0,181 684.0,145 698,145" fill="none" stroke="#8c8577" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="676" y="200" class="al" text-anchor="start">HTML, JS</text>
+<rect x="520" y="250" width="160" height="62" rx="2" fill="#15130f" stroke="#d4553f" stroke-width="1.6"/>
+<text x="528" y="267" class="bt">Palantir · IL6</text>
+<text x="528" y="282" class="bs">same model, other</text>
+<text x="528" y="295" class="bs">users: defence</text>
+<circle cx="671" cy="259" r="4" fill="#d4553f"/>
+<path d="M460,112 C500,140 470,250 518,281" fill="none" stroke="#d4553f" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+<text x="858" y="424" class="al" text-anchor="middle">request: IP, time, page</text>
+<text x="858" y="437" class="al" text-anchor="middle">response: data, files</text>
+<path d="M300,60 C300,36 420,36 420,58" fill="none" stroke="#d4553f" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+<text x="360" y="40" class="al" text-anchor="middle" fill="#d4553f">training? depends on settings</text>
+<rect x="20" y="468" width="14" height="10" fill="none" stroke="#d4553f" stroke-width="1.6"/><text x="40" y="477" class="bs">organisation has documented links (does not measure this work’s share)</text>
+<rect x="498.0" y="468" width="14" height="10" fill="none" stroke="#6f8f6a" stroke-width="1.6"/><text x="518.0" y="477" class="bs">public or non-profit service</text>
+<rect x="715.6" y="468" width="14" height="10" fill="none" stroke="#e2a03f" stroke-width="1.6"/><text x="735.6" y="477" class="bs">what comes from me</text>
+<rect x="871.2" y="468" width="14" height="10" fill="none" stroke="#4a4336" stroke-width="1.6"/><text x="891.2" y="477" class="bs">infrastructure, no link found here</text>
+</svg></div>
+<p class="note">The chart is hand-drawn SVG: no diagram service is called to display it.</p>
+<h2>Sources and datasets</h2><ul><li><b>Sources of the reconstruction</b>: Schöffer, <i>La Ville cybernétique</i> (Tchou, 1969), pp. 130–205 and plates (PDF supplied).</li>
+<li><b>Live data</b> :<ul><li>Open-Meteo — weather: radiation, temperature, humidity, winds at 10–180 m, forecast</li><li>Ville de Paris · Open Data — permanent traffic counters (~2,970 sensors), Vélib’</li><li>Santé publique France — emergency-room visits, Île-de-France</li><li>Île-de-France Mobilités (PRIM) — disruption messages (optional key)</li><li>EMSC — earthquakes of the last 24 h</li><li>Frankfurter (BCE) — EUR/USD rate</li><li>Wikimedia — Wikipedia edits and page views</li><li>Bluesky — public posts</li></ul></li>
+</ul>
+<h2>Where the data went</h2><ul>
+<li><b>Making</b>: my texts, scans, files and directions were sent to Anthropic, processed on its servers and in a virtual machine in its cloud; some files were copied from my computer by the desktop app. Their retention and any use for training depend on the account settings (“Help improve Claude”), which this page cannot verify.</li>
+<li><b>Publishing</b>: the code was pushed from that virtual machine to a public GitHub (Microsoft) repository. Anyone can read and copy it, including the crawlers that harvest the web.</li>
+<li><b>Viewing</b>: As for the tower: only the requests themselves (IP address, time, referring page) leave the browser.</li></ul>
+<h2>What the model chose without explicit direction</h2>
+<p class="note">List reconstructed from the working conversation and the code comments; it is probably incomplete. “Without direction” does not mean “against my wishes”: these choices were delegated, often without my seeing them.</p><ul>
+<li>The whole plan: sixteen bands of 500 cells, the position of each centre. The book gives the elements and their rules, not a plan.</li><li>One dot for ten inhabitants; the categories of inhabitants and their timetables derived from the “three thirds” (p. 133), including evening shifts.</li><li>The “tonus” model (contraction/decontraction, pp. 137–138) and all its constants.</li><li>The road network and route finding (Dijkstra), the helibus between roofs.</li><li>Drawing the buildings the book does not show: school, agricultural centre, C.C.C., restaurants.</li><li>The weight of votes and the brain’s setpoints; the translation of Paris data into light, climate and rhythms.</li><li>The map-style navigation, after your comment; its implementation is the model’s.</li>
+<li>Why: the model fills what the text or the direction leaves open by choosing the most probable, smoothest or most functional option. That pull towards the solution that works is exactly what these reconstructions need to make visible.</li></ul>
+<h2>Organisations and links to war or surveillance</h2>
+<p class="note">Dated and sourced facts, checked in November 2026. Indirect links are marked as such.</p>
+<div class="org war"><h3>Anthropic (Claude)</h3><div class="role">Wrote the code, in a conversation with me; received all my texts, scans, directions and feedback.</div><div class="deg">Implication: direct and material, but small. My subscription pays Anthropic and the model did the work; my conversations feed training only if that setting is on. Nothing in this work reaches the military uses described below.</div><ul><li>Nov 2024: partnership with Palantir and Amazon Web Services making Claude available to U.S. intelligence and defence agencies, inside Palantir’s classified IL6 environment. <span class="src">— <a href="https://techcrunch.com/2024/11/07/anthropic-teams-up-with-palantir-and-aws-to-sell-its-ai-to-defense-customers">TechCrunch, 7 Nov 2024</a> ; <a href="https://www.businesswire.com/news/home/20241107699415/en">Business Wire (Palantir/Anthropic release), 7 Nov 2024</a></span></li><li>Jul 2025: Pentagon Chief Digital and AI Office contract, $200M ceiling, for military “agentic AI workflows” (also awarded to Google, OpenAI and xAI). <span class="src">— <a href="https://www.ai.mil/News/PR-View/Article/4242822/cdao-announces-partnerships-with-frontier-ai-companies-to-address-national-secu/">CDAO (U.S. Department of Defense), 14 Jul 2025</a></span></li><li>Jan–Mar 2026: according to the Wall Street Journal, Claude, through Palantir, was used during the operation that captured Nicolás Maduro, and by Central Command for intelligence assessments and target identification in the strikes on Iran. Anthropic did not comment on any specific operation. <span class="src">— <a href="https://www.axios.com/2026/02/13/anthropic-claude-maduro-raid-pentagon">Axios, 13 Feb 2026 (reporting the Wall Street Journal)</a> ; <a href="https://www.bloomberg.com/opinion/articles/2026-03-04/iran-strikes-anthropic-claude-ai-helped-us-attack-but-how-exactly">Bloomberg Opinion, 4 Mar 2026 (reporting the Wall Street Journal)</a></span></li><li>Mar 2026: after Anthropic refused to drop its restrictions on mass domestic surveillance and fully autonomous weapons, the Pentagon designated it a “supply-chain risk”. A federal judge ruled this unlawful (Aug 2026); the D.C. Circuit upheld it, 2–1 (Sep 2026). <span class="src">— <a href="https://www.npr.org/2026/03/06/g-s1-112713/pentagon-labels-ai-company-anthropic-a-supply-chain-risk">NPR, 6 Mar 2026</a> ; <a href="https://edition.cnn.com/2026/08/27/tech/anthropic-pentagon-supply-chain-risk-unlawful-hnk">CNN, 27 Aug 2026</a> ; <a href="https://www.washingtonpost.com/business/2026/09/25/anthropic-supply-chain-risk-lawsuit-pentagon/e901c6b0-b900-11f1-94cb-d3d8f22a8c8b_story.html">Washington Post, 25 Sep 2026</a></span></li></ul></div><div class="org war"><h3>Amazon Web Services</h3><div class="role">Anthropic investor and one of its compute providers; hosts the Palantir environment where Claude serves defence.</div><div class="deg">Implication: indirect and negligible — a fraction of what I pay Anthropic goes on compute at Amazon and Google.</div><ul><li>Direct link to this work: Anthropic’s primary cloud provider and training partner (Project Rainier); Google also supplies TPUs; both are investors. <span class="src">— <a href="https://www.anthropic.com/news/google-broadcom-partnership-compute">Anthropic, 2026</a> ; <a href="https://www.constellationr.com/index%2ephp/insights/news/anthropic-use-google-cloud-tpus-it-diversifies-capacity">Constellation Research, Oct 2025</a></span></li><li>Hosts Palantir’s case-management system for ICE (U.S. immigration enforcement). <span class="src">— <a href="https://www.technologyreview.com/2018/10/22/139639/amazon-is-the-invisible-backbone-behind-ices-immigration-crackdown/">MIT Technology Review, 22 Oct 2018</a></span></li><li>Project Nimbus (2021, with Google, $1.2B): cloud and AI tools for the Israeli government and military; state arms makers are required to use it. <span class="src">— <a href="https://theintercept.com/2024/05/01/google-amazon-nimbus-israel-weapons-arms-gaza/">The Intercept, 1 May 2024</a> ; <a href="https://theintercept.com/2024/12/02/google-project-nimbus-ai-israel/">The Intercept, 2 Dec 2024</a></span></li></ul></div><div class="org war"><h3>Palantir</h3><div class="role">Does not touch this work directly: Palantir is how Claude enters military and intelligence operations.</div><div class="deg">Implication: no material relation; only the model is shared.</div><ul><li>Defence and intelligence platforms; ICE’s investigative system. <span class="src">— <a href="https://www.businesswire.com/news/home/20241107699415/en">Business Wire (Palantir/Anthropic release), 7 Nov 2024</a> ; <a href="https://www.technologyreview.com/2018/10/22/139639/amazon-is-the-invisible-backbone-behind-ices-immigration-crackdown/">MIT Technology Review, 22 Oct 2018</a></span></li></ul></div><div class="org war"><h3>Microsoft · GitHub</h3><div class="role">GitHub (Microsoft) hosts the code and serves the public pages (GitHub Pages); sees each visitor’s IP address.</div><div class="deg">Implication: free hosting, no money paid; GitHub receives the code and visitors’ request logs.</div><ul><li>Aug–Sep 2025: Guardian, +972 and Local Call investigation: Israel’s Unit 8200 stored recordings of Palestinians’ phone calls on Azure. Microsoft cut some services to the unit in September 2025. <span class="src">— <a href="https://www.cbsnews.com/news/microsoft-blocks-israel-services-mass-surveillance-palestinians">CBS News, Sep 2025</a> ; <a href="https://www.nbcnews.com/tech/tech-news/microsoft-ends-israel-military-units-access-cloud-service-rcna233723">NBC News, Sep 2025</a></span></li><li>2019: GitHub renewed a contract with ICE despite employee protests and resignations. <span class="src">— <a href="https://fortune.com/2019/10/10/microsoft-employees-end-github-ice-contract/">Fortune / Bloomberg, 10 Oct 2019</a></span></li></ul></div><div class="org war"><h3>Google (Fonts)</h3><div class="role">Serves the EB Garamond and IBM Plex Mono fonts; sees each visitor’s IP address and the referring page.</div><div class="deg">Implication: incidental — sees visitors’ IP addresses, nothing more; no payment.</div><ul><li>Project Nimbus (with Amazon). <span class="src">— <a href="https://theintercept.com/2024/05/01/google-amazon-nimbus-israel-weapons-arms-gaza/">The Intercept, 1 May 2024</a> ; <a href="https://theintercept.com/2024/12/02/google-project-nimbus-ai-israel/">The Intercept, 2 Dec 2024</a></span></li><li>Pentagon CDAO contract, $200M ceiling (2025). <span class="src">— <a href="https://www.ai.mil/News/PR-View/Article/4242822/cdao-announces-partnerships-with-frontier-ai-companies-to-address-national-secu/">CDAO (U.S. Department of Defense), 14 Jul 2025</a></span></li></ul></div><div class="org "><h3>Cloudflare (cdnjs)</h3><div class="role">Serves three.js, Leaflet and MapLibre; sees visitors’ IP addresses.</div><p class="note">No link to war or surveillance found in this review. That is an absence of findings, not a clearance.</p></div>
+<h2>How implicated is this work, realistically?</h2>
+<p>Proximity is not complicity. Here is a proportionate estimate, from most to least material.</p><table><tr><th>Degree</th><th>Who</th><th>Through what</th></tr>
+<tr><td>Material, but small</td><td>Anthropic</td><td>my subscription; the model’s labour; my conversations, only if the training setting is on. A negligible share of its revenue.</td></tr><tr><td>Indirect, negligible</td><td>Amazon, Google</td><td>a fraction of what I pay Anthropic goes on their compute.</td></tr><tr><td>Free hosting</td><td>Microsoft (GitHub)</td><td>no money; receives the code and visitors’ logs.</td></tr><tr><td>Incidental</td><td>Google Fonts, Cloudflare</td><td>see visitors’ IP addresses, nothing more.</td></tr><tr><td>No material link</td><td>Palantir</td><td>only the model is shared.</td></tr></table>
+<h2>What this work does not do</h2><ul>
+<li>It supplies no data, tools or money to any military or surveillance body.</li><li>Its code is a vanishing fraction of any training corpus; it does not measurably improve the models used in operations.</li><li>It collects nothing about its visitors; third-party services see what any ordinary website shows them.</li></ul>
+<h2>What still holds</h2><ul>
+<li>The work depends on a chain of companies several of which serve war and surveillance; no equivalent chain free of them exists today.</li><li>Using these tools normalises them, on a small scale, in art-historical research.</li><li>Historically, the cybernetics these pages reconstruct grew partly out of wartime military research; that is a link of subject, not an implication.</li></ul></div></main>
+<script>
+(function(){var K='tlc.uiLang',l;try{l=localStorage.getItem(K)}catch(e){}if(!l)l=(navigator.language||'').toLowerCase().startsWith('fr')?'fr':'en';
+function set(x){l=x;try{localStorage.setItem(K,x)}catch(e){}document.body.classList.toggle('en',x==='en');document.documentElement.lang=x;document.querySelectorAll('#langsw button').forEach(function(b){b.classList.toggle('on',b.dataset.l===x)})}
+document.querySelectorAll('#langsw button').forEach(function(b){b.onclick=function(){set(b.dataset.l)}});set(l)})();
+</script></body></html>
