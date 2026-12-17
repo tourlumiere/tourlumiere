@@ -142,7 +142,7 @@
     const bits = DATA.ctx.regimeBits; $$('#bits .bit').forEach((d, i) => d.classList.toggle('on', !!bits[i]));
     const fc = $('#fig1'), f = fc.getContext('2d'); const W = fc.width, H = fc.height; f.clearRect(0, 0, W, H);
     const hist = S.hist.bits, rowsN = 10, rh = H / rowsN;
-    f.font = '17px IBM Plex Mono, monospace';
+    f.font = '17px Garamond UI, EB Garamond, serif';
     for (let r = 0; r < rowsN; r++) {
       const y = r * rh + rh / 2; f.fillStyle = '#8c8577'; f.fillText(BIT_LABELS[r], 4, y + 5);
       f.strokeStyle = '#4a463e'; f.lineWidth = 1; f.setLineDash([3, 3]); f.beginPath(); f.moveTo(130, y); f.lineTo(W, y); f.stroke(); f.setLineDash([]);
@@ -180,14 +180,14 @@
         g.fillStyle = right ? (k === 'accident' ? '#c9a24a' : '#d4553f') : '#4a3f30';
         g.beginPath(); g.ellipse(x, y, 13, 15, 0, 0, Math.PI * 2); g.fill();
       }
-      g.fillStyle = '#cfc4ad'; g.font = '19px IBM Plex Mono, monospace'; g.fillText(`${label} · ${v}${tens ? T(' (dizaines : ', ' (tens: ') + tens + ')' : ''}`, 22, y - 21);
+      g.fillStyle = '#cfc4ad'; g.font = '19px Garamond UI, EB Garamond, serif'; g.fillText(`${label} · ${v}${tens ? T(' (dizaines : ', ' (tens: ') + tens + ')' : ''}`, 22, y - 21);
     });
     const ev = S.events.filter(e => /INDIFFÉRENCE|ACCIDENTELLE|DISPARITION|RÉAPPARITION/.test(e.s)).slice(-12).reverse();
     $('#indiff-log').innerHTML = ev.map(e => `<div><time>${new Date(e.t).toLocaleTimeString(LOC(), { timeZone: 'Europe/Paris' })}</time> ${tx(e.s)}</div>`).join('') || `<div class="dim">${T('aucune intervention pour l’instant', 'no intervention so far')}</div>`;
     const ac = $('#actchart'), a = ac.getContext('2d'); a.clearRect(0, 0, ac.width, ac.height);
     const draw = (h, col) => { a.strokeStyle = col; a.lineWidth = 2; a.beginPath(); h.forEach((v, i) => { const x = i / 239 * ac.width, y = ac.height - v * ac.height; i ? a.lineTo(x, y) : a.moveTo(x, y); }); a.stroke(); };
     draw(S.hist.act, '#e2a03f'); if (PB) draw(PB.S.hist.act, '#79b8d9');
-    a.fillStyle = '#8c8577'; a.font = '17px IBM Plex Mono, monospace'; a.fillText(T('part des groupes commandés, X = 1 (20 min)', 'share of groups commanded, X = 1 (20 min)') + (PB ? T(' · A orange, B bleu', ' · A orange, B blue') : ''), 8, 20);
+    a.fillStyle = '#8c8577'; a.font = '17px Garamond UI, EB Garamond, serif'; a.fillText(T('part des groupes commandés, X = 1 (20 min)', 'share of groups commanded, X = 1 (20 min)') + (PB ? T(' · A orange, B bleu', ' · A orange, B blue') : ''), 8, 20);
   }
 
   // ---------------- schema

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Ville cybernétique</title>
 <style>
-:root{--ink:#0d0c0a;--ink2:#171512;--line:#2e2a24;--paper:#efe6d2;--dim:#8c8577;--ochre:#e2a03f;--red:#d4553f;--blue:#5b7cff;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'EB Garamond',Garamond,serif}
+@font-face{font-family:'Garamond UI';font-style:normal;font-weight:400 600;font-display:swap;size-adjust:118%;src:url(https://fonts.gstatic.com/s/ebgaramond/v33/SlGUmQSNjdsmc35JDF1K5GR1SDk.woff2) format('woff2')}
+@font-face{font-family:'Garamond UI';font-style:italic;font-weight:400;font-display:swap;size-adjust:118%;src:url(https://fonts.gstatic.com/s/ebgaramond/v33/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7e8QL99U6g.woff2) format('woff2')}
+
+:root{--ink:#0d0c0a;--ink2:#171512;--line:#2e2a24;--paper:#efe6d2;--dim:#8c8577;--ochre:#e2a03f;--red:#d4553f;--blue:#5b7cff;--mono:'Garamond UI','EB Garamond',Garamond,serif;--type:'Courier Prime','Courier New',Courier,monospace;--serif:'EB Garamond',Garamond,serif}
 [hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;overflow:hidden}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #view:active{cursor:grabbing}

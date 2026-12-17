@@ -7,9 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.0/maplibre-gl.min.css">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d0c0a;--ink2:#171512;--line:#2e2a24;--paper:#efe6d2;--dim:#8c8577;--ochre:#e2a03f;--red:#d4553f;--blue:#5b7cff;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'EB Garamond',Garamond,serif}
+@font-face{font-family:'Garamond UI';font-style:normal;font-weight:400 600;font-display:swap;size-adjust:118%;src:url(https://fonts.gstatic.com/s/ebgaramond/v33/SlGUmQSNjdsmc35JDF1K5GR1SDk.woff2) format('woff2')}
+@font-face{font-family:'Garamond UI';font-style:italic;font-weight:400;font-display:swap;size-adjust:118%;src:url(https://fonts.gstatic.com/s/ebgaramond/v33/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7e8QL99U6g.woff2) format('woff2')}
+
+:root{--ink:#0d0c0a;--ink2:#171512;--line:#2e2a24;--paper:#efe6d2;--dim:#8c8577;--ochre:#e2a03f;--red:#d4553f;--blue:#5b7cff;--mono:'Garamond UI','EB Garamond',Garamond,serif;--type:'Courier Prime','Courier New',Courier,monospace;--serif:'EB Garamond',Garamond,serif}
 [hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;overflow:hidden}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #view:active{cursor:grabbing}
@@ -67,7 +70,7 @@ canvas.fig{width:100%;background:#12110e;border:1px solid var(--line)}
 .formula{font-family:var(--serif);font-size:16px;text-align:center;margin:6px 0;color:#efe6d2}
 #abacus{width:100%;background:#1a1612;border:1px solid var(--line)}
 #indiff-log{font-size:10.5px;line-height:1.45;margin-top:6px}#indiff-log time{color:var(--dim);margin-right:6px}
-#teletype{background:#ece4cf;color:#1c1a16;font-family:var(--mono);font-size:11px;line-height:1.5;padding:12px 14px;height:calc(100vh - 150px);overflow:auto;white-space:pre-wrap;box-shadow:inset 0 0 40px rgba(0,0,0,.18);background-image:repeating-linear-gradient(transparent 0 32px,rgba(120,150,120,.13) 32px 64px)}
+#teletype{background:#ece4cf;color:#1c1a16;font-family:var(--type);font-size:11px;line-height:1.5;padding:12px 14px;height:calc(100vh - 150px);overflow:auto;white-space:pre-wrap;box-shadow:inset 0 0 40px rgba(0,0,0,.18);background-image:repeating-linear-gradient(transparent 0 32px,rgba(120,150,120,.13) 32px 64px)}
 #schema svg{width:100%}
 .sch text{fill:#d9cfba;font-family:var(--mono);font-size:9px}.sch .lbl{fill:var(--dim)}
 .sch .d{stroke:#cbbf9f;stroke-dasharray:4 3;fill:none;animation:flow 1.2s linear infinite}.sch .s{stroke:#cbbf9f;fill:none}
@@ -124,7 +127,7 @@ body.panel-closed #minimap{right:16px}
 .pk-why{color:#d9c7a0}.pk-t{width:100%;border-collapse:collapse;margin:3px 0}.pk-t td,.pk-t th{padding:1px 3px;text-align:left;font-weight:400;color:#cbbf9f;border-bottom:1px solid #221f1a}.pk-t th{color:var(--dim)}.pk-t .badge{position:static;font-size:8px;padding:0 3px}
 .lp{position:relative;background:repeating-linear-gradient(#f3f5ec 0 26px,#d9e9d2 26px 52px);padding:0 22px;overflow:auto;max-height:calc(100vh - 260px);box-shadow:inset 0 0 30px rgba(0,0,0,.12)}
 .lp::before,.lp::after{content:'';position:absolute;top:0;bottom:0;width:22px;background:radial-gradient(circle at 11px 13px,#0d0c0a 4px,transparent 5px) repeat-y 0 0/22px 26px;pointer-events:none}.lp::before{left:0}.lp::after{right:0}
-.lp pre{margin:0;font-family:var(--mono);font-size:7.6px;line-height:13px;color:#23262a;white-space:pre;min-width:max-content;padding:0 6px;text-shadow:0 0 .4px #23262a}
+.lp pre{margin:0;font-family:var(--type);font-size:7.6px;line-height:13px;color:#23262a;white-space:pre;min-width:max-content;padding:0 6px;text-shadow:0 0 .4px #23262a}
 #lpmodal{position:fixed;inset:16px;z-index:14;background:#0d0c0a;border:1px solid var(--line);display:flex;flex-direction:column}#lpmodal .lp{flex:1;max-height:none}
 .lp-big pre{font-size:12.5px;line-height:13px}
 #sumbox{border-top:1px solid var(--ochre);background:#100f0c;max-height:42vh;overflow:auto;flex:0 0 auto}

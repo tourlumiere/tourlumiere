@@ -103,7 +103,7 @@
   }
   function drawDay() {
     const cv = $('#daychart'), g = cv.getContext('2d'), W = cv.width, H = cv.height, hist = V.B.hist; g.clearRect(0, 0, W, H);
-    g.fillStyle = '#8f8775'; g.font = '11px monospace'; g.fillText(T('répartition des habitants (10 min) · désynchronisation', 'distribution of inhabitants (10 min) · desynchronisation'), 6, 12);
+    g.fillStyle = '#8f8775'; g.font = '12px Garamond UI, EB Garamond, serif'; g.fillText(T('répartition des habitants (10 min) · désynchronisation', 'distribution of inhabitants (10 min) · desynchronisation'), 6, 12);
     if (hist.length < 2) { g.fillText(T('en attente de relevés…', 'waiting for readings…'), 6, 40); return; }
     const cols = { sommeil: '#3b4a6b', travail: '#e8a04a', loisirs: '#c96fa0', trajet: '#d8d2c0' }, n = V.agents.length, w = W / Math.max(hist.length, 48);
     hist.forEach((r, i) => { let y = H; ['sommeil', 'travail', 'loisirs', 'trajet'].forEach(k => { const hh = r.c[k] / n * (H - 22); g.fillStyle = cols[k]; g.fillRect(i * w, y - hh, Math.ceil(w), hh); y -= hh; }); });
