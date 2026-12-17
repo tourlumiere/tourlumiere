@@ -115,6 +115,8 @@ table.diag{border-collapse:collapse;width:100%;font-size:11px}table.diag th{font
 .btn.on{border-color:var(--ochre);color:var(--ochre)}
 #err{position:fixed;left:18px;bottom:calc(var(--strip) + 10px);max-width:520px;background:#2a1410;border:1px solid var(--red);padding:8px 10px;z-index:9;font-size:11px;white-space:pre-wrap}
 @media (max-width:900px){:root{--panel:0px}#panel{width:100%;top:auto;height:48%;border-left:0;border-top:1px solid var(--line)}#stage{bottom:calc(48% + var(--strip))}#strip{right:0;bottom:48%}#langsw{right:12px}#hud{right:90px}#hud h1{font-size:20px}#empty{right:18px;bottom:calc(48% + var(--strip) + 10px)}}
+.pts{margin:4px 0 14px;padding-left:1.15em}
+.pts li{margin:0 0 4px;line-height:1.38}
 </style>
 </head>
 <body>
@@ -129,8 +131,8 @@ table.diag{border-collapse:collapse;width:100%;font-size:11px}table.diag th{font
 <div id="empty">
   <div class="inner">
     <h2><span lang="fr">Donnez-lui des images</span><span lang="en">Give it images</span></h2>
-    <p lang="fr">Déposez ici un dossier d’images, ou chargez les sept étalons. La machine apprend un répertoire de signes sur l’ensemble, puis juge chaque image : niveaux de supersignes, fenêtre d’aperception, table de valeurs, formes fantômes. Les images restent dans votre navigateur.</p>
-    <p lang="en">Drop a folder of images here, or load the seven test images. The machine learns a repertoire of signs from the whole set, then judges each image: supersign levels, apperception window, table of values, phantom forms. Your images stay in your browser.</p>
+    <p lang="fr">Déposez des images ou chargez les sept étalons. La machine apprend un répertoire de signes, puis juge chaque image. Rien ne quitte votre navigateur.</p>
+    <p lang="en">Drop images or load the seven test images. The machine learns a repertoire of signs, then judges each image. Nothing leaves your browser.</p>
     <div class="row"><button class="btn primary" id="b-etalons"><span lang="fr">Charger les étalons</span><span lang="en">Load the test images</span></button><button class="btn" id="b-files"><span lang="fr">Choisir des images…</span><span lang="en">Choose images…</span></button><button class="btn" id="b-folder"><span lang="fr">Choisir un dossier…</span><span lang="en">Choose a folder…</span></button></div>
   </div>
 </div>
@@ -180,33 +182,77 @@ table.diag{border-collapse:collapse;width:100%;font-size:11px}table.diag th{font
     <section class="body tab notes" id="t-notes" hidden>
 <div lang="fr">
 <h2>La machine</h2>
-<p>Entre 1958 et 1971, Abraham Moles imagine à plusieurs reprises un « critique mécanique » : une machine qui recevrait une œuvre comme un message, la découperait en signes et en supersignes selon les seuils de la perception, mesurerait son information et sa redondance à chaque niveau, et rendrait un jugement chiffré à partir d’une table de valeurs (redondance, répétitions, éléments de symétrie). Les œuvres au-dessus d’un certain « taux de valeur » seraient gardées en mémoire ; une source aléatoire pourrait en produire de nouvelles par permutation, qui repasseraient devant le critique.</p>
-<p>Cette page construit cette machine telle que les textes la décrivent, avec ses lacunes signalées. Chaque paramètre est marqué <span class="tag m">MOLES</span> quand il vient de Moles, <span class="tag i">INTERP</span> quand c’est un choix d’interprétation. L’onglet Méthode donne les équations et les passages sources.</p>
+<ul class="pts">
+<li>Le « critique mécanique » imaginé par Abraham Moles, 1958–1971.</li>
+<li>Une œuvre reçue comme un message, découpée en signes et supersignes aux seuils de la perception.</li>
+<li>Information et redondance mesurées à chaque niveau ; jugement chiffré d’après une table de valeurs.</li>
+<li>Les œuvres au-dessus d’un « taux de valeur » gardées en mémoire ; permutations aléatoires renvoyées au critique.</li>
+<li>Chaque paramètre marqué <span class="tag m">MOLES</span> (de Moles) ou <span class="tag i">INTERP</span> (mon interprétation).</li>
+<li>Équations et sources : onglet Méthode.</li>
+</ul>
 <h4>Mode d’emploi</h4>
-<p>Déposez des images (ou un dossier) sur la page, puis « Lancer la machine ». Cliquez une image du bandeau pour l’ouvrir sur l’établi : vues des niveaux I–IV, échelle d’aperception, table de valeurs, forme fantôme, changements de canal, permutations. Les curseurs du récepteur et de l’esthéticien modifient les jugements en direct. Les exports CSV et params.json reprennent le format de la version Python.</p>
+<ul class="pts">
+<li>Déposer des images ou un dossier, puis « Lancer la machine ».</li>
+<li>Cliquer une image du bandeau pour l’ouvrir sur l’établi.</li>
+<li>Curseurs du récepteur et de l’esthéticien : jugements modifiés en direct.</li>
+<li>Exports CSV et params.json au format de la version Python.</li>
+</ul>
 <h4>Fidélité</h4>
-<p>Le noyau est un portage ligne à ligne de la version Python (dossier <code>python/</code> du dépôt). Sur les étalons, le champ perceptif est identique au pixel près au rééchantillonnage Lanczos de PIL ; le niveau I, les symétries, les répétitions, l’autocorrélation, la pente spectrale et le bruit donnent les mêmes valeurs. Les niveaux II–IV dépendent d’un tirage de k-moyennes : leurs valeurs restent dans la dispersion que la version Python montre elle-même d’une graine à l’autre. Les plongements CLIP (modèle fp16 dans le navigateur) coïncident avec ceux du modèle fp32 (cosinus 1,0000).</p>
-<p>La version web va plus loin que la version Python, après relecture des textes de Moles (« Art et ordinateur », 1970 ; l’article sur les supersignes du <i>Boletín</i> de Madrid, 1970 ; <i>Information Theory and Esthetic Perception</i> ; « The informational approach », 1978 ; « Image et communication visuelle », 1976) : ordre proche, lointain et total, et spectre d’ordre ; interaction des niveaux ; information esthétique comme champ de dispersion ; valeur globale composée par niveaux ; redondance perçue par l’observateur ; matrice de diagnostic ; banc de filtres, masquage et changement d’échelle ; machine à voir sur une séquence ; distinction entre esthétique appliquée (3ᵉ attitude, deux mémoires) et art permutationnel (5ᵉ attitude, exploration exhaustive). Chaque ajout est décrit, avec ses sources, dans l’onglet Méthode.</p>
+<ul class="pts">
+<li>Noyau porté ligne à ligne depuis la version Python (<code>python/</code>).</li>
+<li>Niveau I, symétries, répétitions, autocorrélation, bruit : mêmes valeurs qu’en Python.</li>
+<li>Niveaux II–IV : tirage de k-moyennes, légère variation selon la graine.</li>
+<li>CLIP fp16 dans le navigateur ≈ fp32 (cosinus 1,0000).</li>
+<li>Ajouts d’après une relecture de Moles : ordre proche, lointain et total ; interaction des niveaux ; matrice de diagnostic ; art permutationnel. Détail dans Méthode.</li>
+</ul>
 <h4>Ce qui reste hors de portée</h4>
-<p>Moles définit le bruit par l’intention de l’émetteur, la redondance observée par un observateur, l’optimum sans chiffre : la machine leur substitue des approximations, données comme telles. Le canal sémantique confie le « sens » à un modèle entraîné sur des images et des légendes du web ; ce qu’il mesure est la lecture de CLIP, non celle d’un spectateur.</p>
+<ul class="pts">
+<li>Bruit, redondance observée, optimum : Moles ne les chiffre pas ; la machine les approche.</li>
+<li>Canal sémantique : la lecture de CLIP, entraîné sur des images et légendes du web, non celle d’un spectateur.</li>
+</ul>
 <h4>Vie privée</h4>
-<p>Les images ne quittent pas votre ordinateur : tout le calcul a lieu dans un <i>worker</i> du navigateur. Seuls le modèle CLIP (Hugging Face) et le moteur ONNX (jsDelivr) sont téléchargés, et seulement si le canal sémantique est activé.</p>
+<ul class="pts">
+<li>Les images restent dans votre navigateur.</li>
+<li>CLIP (Hugging Face) et ONNX (jsDelivr) téléchargés seulement si le canal sémantique est activé.</li>
+</ul>
 <h4>Voir aussi</h4>
 <p><a href="https://tourlumiere.github.io/tourlumiere/">La Tour Lumière Cybernétique</a> et <a href="https://tourlumiere.github.io/tourlumiere/ville/">la ville cybernétique</a>, d’après Nicolas Schöffer.</p>
 </div>
 <div lang="en">
 <h2>The machine</h2>
-<p>Between 1958 and 1971 Abraham Moles repeatedly imagined a “mechanical critic”: a machine that would receive a work as a message, cut it into signs and supersigns according to the thresholds of perception, measure its information and redundancy at each level, and return a numerical judgement from a table of values (redundancy, repetitions, symmetry elements). Works above a certain “rate of value” would be kept in memory; a random source could produce new ones by permutation, which would go back before the critic.</p>
-<p>This page builds that machine as the texts describe it, with its gaps marked. Each parameter is tagged <span class="tag m">MOLES</span> when it comes from Moles and <span class="tag i">INTERP</span> when it is an interpretive choice. The Method tab gives the equations and the source passages.</p>
+<ul class="pts">
+<li>Abraham Moles’s “mechanical critic”, imagined 1958–1971.</li>
+<li>A work received as a message, cut into signs and supersigns at the thresholds of perception.</li>
+<li>Information and redundancy measured at each level; a numerical judgement from a table of values.</li>
+<li>Works above a “rate of value” kept in memory; random permutations sent back to the critic.</li>
+<li>Each parameter tagged <span class="tag m">MOLES</span> (from Moles) or <span class="tag i">INTERP</span> (my interpretation).</li>
+<li>Equations and sources: Method tab.</li>
+</ul>
 <h4>How to use it</h4>
-<p>Drop images (or a folder) onto the page, then “Run the machine”. Click an image in the strip to open it on the bench: views of levels I–IV, the apperception ladder, the table of values, the phantom form, the changes of channel, permutations. The receptor and aesthetician sliders change the judgements live. The CSV and params.json exports follow the format of the Python version.</p>
+<ul class="pts">
+<li>Drop images or a folder, then “Run the machine”.</li>
+<li>Click an image in the strip to open it on the bench.</li>
+<li>Receptor and aesthetician sliders change the judgements live.</li>
+<li>CSV and params.json exports match the Python version.</li>
+</ul>
 <h4>Fidelity</h4>
-<p>The core is a line-by-line port of the Python version (the <code>python/</code> folder of the repository). On the test images the perceptual field matches PIL’s Lanczos resampling pixel for pixel; level I, symmetries, repetitions, autocorrelation, spectral slope and noise give the same values. Levels II–IV depend on a k-means draw: their values stay within the spread the Python version shows itself from one seed to another. The CLIP embeddings (fp16 model in the browser) match the fp32 model’s (cosine 1.0000).</p>
-<p>The web version goes further than the Python one, after a rereading of Moles’s texts (“Art et ordinateur”, 1970; the supersign article in the Madrid <i>Boletín</i>, 1970; <i>Information Theory and Esthetic Perception</i>; “The informational approach”, 1978; “Image et communication visuelle”, 1976): near, far and total order, and the spectrum of order; interaction of levels; aesthetic information as a field of dispersion; global value composed over levels; redundancy perceived by the observer; the diagnostic matrix; the filter bank, masking and change of scale; the seeing machine over a sequence; the distinction between applied aesthetics (3rd attitude, two memories) and permutational art (5th attitude, exhaustive exploration). Each addition is described, with its sources, in the Method tab.</p>
+<ul class="pts">
+<li>Core ported line by line from the Python version (<code>python/</code>).</li>
+<li>Level I, symmetries, repetitions, autocorrelation, noise: same values as Python.</li>
+<li>Levels II–IV: a k-means draw, varying slightly with the seed.</li>
+<li>CLIP fp16 in the browser ≈ fp32 (cosine 1.0000).</li>
+<li>Additions from rereading Moles: near, far and total order; level interaction; diagnostic matrix; permutational art. Details in Method.</li>
+</ul>
 <h4>What stays out of reach</h4>
-<p>Moles defines noise by the sender’s intention, observed redundancy by an observer, and the optimum without a number: the machine substitutes approximations for these, labelled as such. The semantic channel hands “meaning” to a model trained on web images and captions; what it measures is CLIP’s reading, not a viewer’s.</p>
+<ul class="pts">
+<li>Noise, observed redundancy, the optimum: Moles gives no numbers; the machine approximates.</li>
+<li>Semantic channel: CLIP’s reading, trained on web images and captions, not a viewer’s.</li>
+</ul>
 <h4>Privacy</h4>
-<p>Images never leave your computer: all computation happens in a browser worker. Only the CLIP model (Hugging Face) and the ONNX engine (jsDelivr) are downloaded, and only if the semantic channel is switched on.</p>
+<ul class="pts">
+<li>Images stay in your browser.</li>
+<li>CLIP (Hugging Face) and ONNX (jsDelivr) download only if the semantic channel is on.</li>
+</ul>
 <h4>See also</h4>
 <p><a href="https://tourlumiere.github.io/tourlumiere/">The Tour Lumière Cybernétique</a> and <a href="https://tourlumiere.github.io/tourlumiere/ville/">the cybernetic city</a>, after Nicolas Schöffer.</p>
 </div>

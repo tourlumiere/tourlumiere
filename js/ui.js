@@ -617,8 +617,8 @@
   const lblBox = $('#blabels');
   const lblEls = (VIEW.defLabels || []).map(L => { const d = document.createElement('div'); d.className = 'bl ' + L.kind; lblBox.appendChild(d); return { L, d }; });
   const nameLabels = () => lblEls.forEach(({ L, d }) => {
-    if (L.kind === 'cnit') d.innerHTML = `<b>C.N.I.T.</b> <i>1958 · 46 m</i> <button class="more">${cnitOpen ? T('réduire', 'less') : T('en savoir plus', 'read more')}</button><span>` + T(`Palais d’exposition de Camelot, de Mailly et Zehrfuss, ingénieur Nicolas Esquillan. Une voûte de béton à double coque, posée sur trois appuis distants de 218 m, haute de 46 m ; façades vitrées de Jean Prouvé. Premier bâtiment de La Défense : la maquette de 1963 plaçait la tour juste devant.`,
-      `Exhibition hall by Camelot, de Mailly and Zehrfuss, engineer Nicolas Esquillan. A double-shelled concrete vault resting on three supports 218 m apart, 46 m high at the crown; glass façades by Jean Prouvé. The first building at La Défense: the 1963 maquette set the tower directly in front of it.`) + '</span>';
+    if (L.kind === 'cnit') d.innerHTML = `<b>C.N.I.T.</b> <i>1958 · 46 m</i> <button class="more">${cnitOpen ? T('réduire', 'less') : T('en savoir plus', 'read more')}</button><span>` + T(`Camelot, de Mailly et Zehrfuss ; ingénieur Nicolas Esquillan ; façades de Jean Prouvé. Voûte à double coque, appuis à 218 m. La maquette de 1963 plaçait la tour devant.`,
+      `Camelot, de Mailly and Zehrfuss; engineer Nicolas Esquillan; façades by Jean Prouvé. Double-shelled vault, supports 218 m apart. The 1963 maquette set the tower in front of it.`) + '</span>';
     else d.innerHTML = `${L.t.n} <i>${L.t.y} · ${L.t.h} m${L.t.now ? ` · ${T('auj.', 'now')} ${L.t.now}` : ''}</i>`;
   });
   let cnitOpen = false;

@@ -83,6 +83,8 @@ canvas.fig{width:100%;background:#12110e;border:1px solid var(--line)}
 #simnote button{float:right;background:none;border:0;color:var(--paper);cursor:pointer}
 .notes h3{font-family:var(--mono)}
 .notes p{margin:0 0 10px}
+.pts{margin:4px 0 14px;padding-left:1.15em}
+.pts li{margin:0 0 4px;line-height:1.38}
 .refs{font-family:var(--serif);font-size:13px;color:#cbbf9f;line-height:1.4}
 
 #viewB{position:fixed;top:0;bottom:0;display:none;cursor:grab;border-left:1px solid var(--line)}
@@ -199,7 +201,7 @@ a.back{color:var(--ochre);text-decoration:none;border:1px solid var(--line);padd
 
   <section class="tab" id="tab-cerveau">
     <h3><span lang="fr">Commande cybernétique centrale</span><span lang="en">Central cybernetic command</span></h3>
-    <p class="dim" style="font-size:12.5px"><span lang="fr">Les habitants tournent un bouton « jusqu’au degré souhaité » et appuient sur celui du phénomène choisi ; le cerveau central quantifie ces informations et les transforme en « ordres souples » (p. 151). Il reçoit ici, de plus, les données de Paris.</span><span lang="en">The inhabitants turn a dial “jusqu’au degré souhaité” and press the button of the chosen phenomenon; the central brain quantifies this information and turns it into “ordres souples” (p. 151). Here it also receives the Paris data.</span></p>
+    <p class="dim" style="font-size:12.5px"><span lang="fr">Les habitants tournent un bouton et appuient sur un phénomène ; le cerveau en fait des « ordres souples » (p. 151). Il reçoit aussi les données de Paris.</span><span lang="en">Inhabitants turn a dial and press a phenomenon; the brain turns this into “ordres souples” (p. 151). It also receives the Paris data.</span></p>
     <div id="brain"><p class="dim">—</p></div>
   </section>
   <section class="tab" id="tab-habitants" hidden>
@@ -209,18 +211,18 @@ a.back{color:var(--ochre);text-decoration:none;border:1px solid var(--line);padd
   <section class="tab" id="tab-topologies" hidden>
     <h3><span lang="fr">Les cinq topologies (p. 151–163)</span><span lang="en">The five topologies (pp. 151–163)</span></h3>
     <div lang="fr" class="topo">
-      <p><b>1. Temps, topologie des rythmes.</b> Des zones à densité d’événements diversifiée : grande densité autour des noyaux de travail le jour, rythmes « détendus et distendus » dans les zones résidentielles. Ici, le rythme horaire de chaque zone fonde ses consignes, et les habitants suivent leurs trois tiers.</p>
-      <p><b>2. Lumière.</b> Éclairage nocturne de la circulation, constant ou pulsé, et « jeux lumineux de conditionnement collectif » commandés par la centrale ; de jour, intervention automatique de la lumière artificielle quand la luminosité baisse anormalement. Ici les lampadaires pulsent lentement (décontractant) ou vite (stimulant), et la nébulosité réelle de Paris allume la lumière de jour.</p>
-      <p><b>3. Son.</b> Neutraliser les bruits humains et techniques, prévoir des zones de silence, et des zones où la centrale diffuse « des fonds sonores stimulants ou décontractants ». Le bouton « son » fait entendre le fond de la zone que regarde la caméra ; la ville résidentielle se tait la nuit.</p>
-      <p><b>4. Climats et odeurs.</b> Souffleries, murs de chaleur, cloisons d’eau ou d’air soufflé autour des habitations quand le climat est dur ; bouches de diffusion d’odeurs stimulantes ou décontractantes. Les cloisons apparaissent quand le temps de Paris s’écarte du confort ; les bouffées colorées sont les odeurs.</p>
-      <p><b>5. Espace.</b> Les tracés de la circulation horizontale et verticale, que les structures spatiodynamiques laissent ouverts au regard : routes directes, ascenseurs des bandes, hélibus entre les toits et les sommets des centres.</p>
+      <p><b>1. Temps, topologie des rythmes.</b> Densité d’événements par zone. Ici : rythme horaire de chaque zone ; habitants sur leurs trois tiers.</p>
+      <p><b>2. Lumière.</b> Éclairage pulsé ou constant ; lumière de jour automatique. Ici : pulsation lente ou rapide ; la nébulosité de Paris allume le jour.</p>
+      <p><b>3. Son.</b> Zones de silence et fonds sonores. Ici : le bouton « son » joue le fond de la zone visée ; silence résidentiel la nuit.</p>
+      <p><b>4. Climats et odeurs.</b> Cloisons d’air, d’eau, murs de chaleur ; odeurs. Ici : cloisons quand le temps de Paris sort du confort ; bouffées colorées = odeurs.</p>
+      <p><b>5. Espace.</b> Tracés de circulation : routes, ascenseurs des bandes, hélibus.</p>
     </div>
     <div lang="en" class="topo">
-      <p><b>1. Time, topology of rhythms.</b> Zones of varied density of events: high density round the work nuclei by day, “détendus et distendus” rhythms in the residential zones. Here the hourly rhythm of each zone underlies its setpoints, and the inhabitants keep to their three thirds.</p>
-      <p><b>2. Light.</b> Night lighting of circulation, constant or pulsed, and “jeux lumineux de conditionnement collectif” commanded by the central; by day, automatic artificial light when daylight falls abnormally low. Here the street lights pulse slowly (relaxing) or fast (stimulating), and the real cloud cover over Paris switches on the daytime light.</p>
-      <p><b>3. Sound.</b> Neutralise human and technical noise, provide zones of silence, and zones where the central diffuses “des fonds sonores stimulants ou décontractants”. The “sound” button plays the background of the zone the camera is looking at; the residential city falls silent at night.</p>
-      <p><b>4. Climates and odours.</b> Blowers, heat walls, water or blown-air partitions round the dwellings when the climate is harsh; outlets diffusing stimulating or relaxing odours. The partitions appear when the Paris weather leaves the comfort band; the coloured puffs are the odours.</p>
-      <p><b>5. Space.</b> The paths of horizontal and vertical circulation, which the spatiodynamic structures leave open to view: direct roads, the lifts of the bands, helibuses between the roofs and the summits of the centres.</p>
+      <p><b>1. Time, topology of rhythms.</b> Density of events by zone. Here: each zone’s hourly rhythm; inhabitants on their three thirds.</p>
+      <p><b>2. Light.</b> Pulsed or constant lighting; automatic daytime light. Here: slow or fast pulsing; Paris cloud cover switches on the day lights.</p>
+      <p><b>3. Sound.</b> Zones of silence and sound backgrounds. Here: the “sound” button plays the zone in view; residential silence at night.</p>
+      <p><b>4. Climates and odours.</b> Air and water partitions, heat walls; odours. Here: partitions when Paris weather leaves the comfort band; coloured puffs = odours.</p>
+      <p><b>5. Space.</b> Circulation paths: roads, band lifts, helibuses.</p>
     </div>
     <div class="rowi"><label><input type="checkbox" data-show="habitants" checked> <span lang="fr">habitants</span><span lang="en">inhabitants</span></label> <label><input type="checkbox" data-show="climat" checked> <span lang="fr">cloisons climatiques et odeurs</span><span lang="en">climate partitions and odours</span></label></div>
     <h3><span lang="fr">Horloge</span><span lang="en">Clock</span></h3>
@@ -235,31 +237,97 @@ a.back{color:var(--ochre);text-decoration:none;border:1px solid var(--line);padd
   <section class="tab notes" id="tab-notes" hidden>
   <div lang="en">
     <h2>On this simulation</h2>
-    <p>The city of <i>La Ville cybernétique</i> (1969) is a set of programmes before it is a plan. Schöffer divides life into three thirds, of sleep, work and leisure (p. 133), and gives each its form: the work city is vertical, because work means contact, concentration and contraction; the residential city is horizontal, because rest means decontraction and dispersion; leisure is “ni verticale ni horizontale, mais distendue et transitoire entre les deux extrêmes”. Over these he sets a regulation. Control desks with pointing buttons are to be spread through the dwellings and the city, each inhabitant turning a dial to the degree desired and pressing the button of the phenomenon to be increased or diminished, and a central brain is to quantify these orders and act on five “topologies”, of time, light, sound, climates and space (pp. 151–152). The simulation builds that arrangement, populates it, and puts live data from Paris in the place of the environment the brain was to read.</p>
+    <ul class="pts">
+      <li>Schöffer’s city is a set of programmes before it is a plan.</li>
+      <li>Life in three thirds: sleep, work, leisure (p. 133).</li>
+      <li>Work city vertical (contraction); residential city horizontal (decontraction); leisure in between.</li>
+      <li>Control desks in dwellings and streets; a central brain quantifies the orders (pp. 151–152).</li>
+      <li>Five topologies: time, light, sound, climates, space.</li>
+      <li>Here: that arrangement, populated, with live Paris data as its environment.</li>
+    </ul>
     <h3>What comes from the book</h3>
-    <p>The forms of the buildings follow the plates photographed by Studio Yves Hervochon: the residential bands on pylons (p. 168), the vertical university centre (p. 172), the administrative centre of two glazed ovoids (p. 203), the research centre of spheres held in an open frame (p. 204), the spatiodynamic theatre (pp. 167, 189), and the centre de loisirs sexuels (pp. 170–171). Their dimensions and rules follow the text: residential bands of two-storey prefabricated cells at 10–30 m, 100 to 500 cells to a band, with lifts, staggered walkways, roof landing areas and individual terraces, the ground beneath left to fields, gardens and forests (pp. 137, 146–148); façades facing east and west in a temperate climate, so that the bands run north to south (p. 178); helicopter platforms on the summits of the vertical centres and helibuses between the cities (pp. 135, 146); a theatre shell between 100 and 250 m across, its public turning round a central cylinder that holds the shopping centre, under a control tower (pp. 186–190); the leisure centre placed far from the work city, near the residential city, in a park (p. 176). The behaviour of the inhabitants follows the same pages: the stimulating centre of each unit in the morning, for the worker and for children going to school; the passage through an integrated relaxation centre on leaving work, “quels que soient son grade ou sa spécialité” (p. 175); meals as an integrated leisure in both cities, served by trained personnel (pp. 173–174); the leisure centre for couples, in the evening. The orders of the brain follow the topologies: pulsed or constant lighting of circulation and the automatic correction of an abnormally dark day “du fait d’un plafond très bas” (pp. 156–157); stimulating or relaxing sound backgrounds, and zones of silence (p. 160); partitions of blown air, heat walls and water curtains round the dwellings, and the diffusion of odours (pp. 161–162); sculpture-towers at the crossroads that act as barometers at certain hours and give information at others, and smaller autonomous sculptures circulating among the passers-by (pp. 181–184).</p>
+    <ul class="pts">
+      <li>Building forms from the Studio Yves Hervochon plates (pp. 167–204).</li>
+      <li>Residential bands: two-storey cells on pylons at 10–30 m, 100–500 cells a band (pp. 137, 146–148).</li>
+      <li>Bands run north–south, façades east–west (p. 178).</li>
+      <li>Helicopter platforms and helibuses (pp. 135, 146).</li>
+      <li>Theatre shell 100–250 m, public turning round a central cylinder (pp. 186–190).</li>
+      <li>Daily routines: stimulating centre in the morning, relaxation centre after work (p. 175).</li>
+      <li>Brain orders follow the topologies (pp. 156–162, 181–184).</li>
+    </ul>
     <h3>What is imagined</h3>
-    <p>The book gives no plan of a city, so the layout is mine: a work city of three vertical centres round a crossroads, a residential satellite of sixteen bands some 1.5 km to the south, the theatre between them, the leisure centre in a park to the east, an agricultural centre to the west, a school, and the C.C.C. at the main crossroads. The relaxation and stimulating centres, the restaurants, the school, the agricultural centre and the building of the C.C.C. are described in the text without being drawn, and appear as plain pavilions. The sixteen bands of five hundred cells house 20,000 inhabitants, each dot standing for ten of them, within the 10,000 to 500,000 the text allows for a residential city (p. 147). The inhabitants belong to the categories the text names: workers, the personnel of collective food and leisure, students, children, and retirees, the residential city being a place of retreat “temporaire ou définitif, selon l’âge” (p. 132). Their proportions, their times of rising and leaving, the shifts of the personnel and the weekend, which the text does not mention, are my decisions.</p>
-    <p>The text says that the brain acts on events through quantified orders, without saying how an inhabitant comes to press a button. Each inhabitant therefore carries a tonus between 0 and 1, read as Schöffer’s alternation of contraction and decontraction (pp. 137–138, 145): work, the stimulating centre and stimulating surroundings raise it, sleep, the relaxation centre and relaxing surroundings lower it, and each activity has a tonus it calls for. When the two diverge, an inhabitant at a control post (in the cell, at work, in the theatre) may ask for more or less of light, sound, climate or odour, choosing the phenomenon that bears most on them at that moment. The brain decays these orders with a half-life of ten minutes, adds them to the hourly rhythm of each zone, and returns setpoints that act in turn on the inhabitants’ tonus. The gap between the tonus each inhabitant needs and the tonus they have, averaged over those awake, is shown as a measure of desynchronisation, after Schöffer’s claim that individual and collective rhythms out of step produce “traumatismes” (p. 145). The tonus, its constants and the measure are mine.</p>
+    <ul class="pts">
+      <li>The plan is mine: the book gives none.</li>
+      <li>Three vertical centres, sixteen residential bands ≈ 1.5 km south, theatre, park, school, agricultural centre, C.C.C.</li>
+      <li>Undrawn buildings shown as plain pavilions.</li>
+      <li>20,000 inhabitants, one dot for ten (the text allows 10,000–500,000, p. 147).</li>
+      <li>Proportions, timetables, shifts and weekends: my decisions.</li>
+      <li>Each inhabitant carries a tonus, 0 to 1, after Schöffer’s contraction / decontraction (pp. 137–138, 145).</li>
+      <li>Orders decay with a 10-minute half-life.</li>
+      <li>Desynchronisation index after Schöffer’s “traumatismes” (p. 145); its constants are mine.</li>
+    </ul>
     <h3>Paris as environment</h3>
-    <p>Schöffer’s brain was to read “les changements constants survenus dans leur environnement naturel et artificiel” (p. 184). Here the natural environment is the weather of Paris, from the same sources as the tower: the height of the sun gives day and night; cloud cover by day switches on the artificial light; temperature, wind and humidity outside a band of comfort raise the climate partitions; the next day’s forecast agitates the sculpture-towers at their barometer hours. The artificial environment is the city’s own traffic, noise and information: the Paris road counts set the density of road journeys, the estimated street noise weights the relaxing backgrounds of the residential city, and the rate of news, posts and edits drives the light of the work city and the towers’ information mode. These assignments are mine, and the Brain tab lists each one beside its live value and status.</p>
+    <ul class="pts">
+      <li>Natural environment ← Paris weather: sun, cloud, temperature, wind, humidity, forecast.</li>
+      <li>Artificial environment ← traffic counts, estimated street noise, the rate of news and posts.</li>
+      <li>These assignments are mine; the Brain tab lists each, with its live value.</li>
+    </ul>
     <h3>What is left out</h3>
-    <p>The autonomous leisure cities, seaside, alpine, intellectual, spiritual or artistic, with their seasonal migrations (pp. 177–180); the conditioned shells, underwater or extraterrestrial, and the static leisure centres through which certain workers would obligatorily pass (p. 180); the growth and dismantling of the bands under centres of expansionist statistics (pp. 149–150, 193); the rotating light-breaking rings and mirror propellers of programmed architecture (pp. 191–193); the theatre’s rotating public and programme, and the interior of the leisure centre, of which the simulation shows only arrivals and departures. The Tour Lumière itself belongs to Paris and remains on the other page.</p>
+    <ul class="pts">
+      <li>The autonomous leisure cities and seasonal migrations (pp. 177–180).</li>
+      <li>Conditioned shells; obligatory static centres (p. 180).</li>
+      <li>Growth and dismantling of the bands (pp. 149–150, 193).</li>
+      <li>Light-breaking rings and mirror propellers (pp. 191–193).</li>
+      <li>The theatre’s programme and the interior of the leisure centre.</li>
+    </ul>
     <h3>Sources</h3>
     <div class="refs">Nicolas Schöffer, <i>La Ville cybernétique</i> (Paris: Tchou, 1969; Naima, 2018), pp. 130–194; plates © ADAGP, Paris.<br>Nina Stener Jørgensen, “The Power of the Tower: Nicolas Schöffer’s Tour Lumière Cybernétique for La Défense (1962–1973),” <i>Architectural Histories</i> 12, no. 1 (2024): 1–19.<br>Carlotta Darò, “Nicolas Schöffer and the Cybernetic City,” <i>AA Files</i> 69 (2014): 3–11.<br><br>Data: as on the tower page (Open-Meteo, Ville de Paris, Santé publique France, franceinfo, Bluesky, Wikimedia).</div>
   </div>
   <div lang="fr">
     <h2>À propos de cette simulation</h2>
-    <p>La ville de <i>La Ville cybernétique</i> (1969) est un ensemble de programmes avant d’être un plan. Schöffer partage la vie en trois tiers, de sommeil, de travail et de loisirs (p. 133), et donne à chacun sa forme : la ville de travail est verticale, parce que travailler veut dire contacts, concentration et contraction ; la ville résidentielle est horizontale, parce que le repos veut dire décontraction et dispersion ; les loisirs ne sont « ni verticale[s] ni horizontale[s], mais distendu[s] et transitoire[s] entre les deux extrêmes ». Il pose sur cet ensemble une régulation. Des postes de commandes munis de boutons de pointage seront disséminés dans les habitations et dans la cité, chaque habitant tournant jusqu’au degré souhaité et appuyant sur le bouton du phénomène à augmenter ou à diminuer, et un cerveau central quantifiera ces ordres pour agir sur cinq « topologies », du temps, de la lumière, du son, des climats et de l’espace (p. 151–152). La simulation construit ce dispositif, le peuple, et met les données de Paris, en direct, à la place de l’environnement que le cerveau devait lire.</p>
+    <ul class="pts">
+      <li>La ville de Schöffer est un ensemble de programmes avant d’être un plan.</li>
+      <li>La vie en trois tiers : sommeil, travail, loisirs (p. 133).</li>
+      <li>Ville de travail verticale (contraction) ; ville résidentielle horizontale (décontraction) ; loisirs entre les deux.</li>
+      <li>Pupitres dans les habitations et la cité ; un cerveau central quantifie les ordres (p. 151–152).</li>
+      <li>Cinq topologies : temps, lumière, son, climats, espace.</li>
+      <li>Ici : ce dispositif, peuplé, avec les données de Paris en direct pour environnement.</li>
+    </ul>
     <h3>Ce qui vient du livre</h3>
-    <p>Les formes des bâtiments suivent les planches photographiées par le Studio Yves Hervochon : les bandes résidentielles sur pylônes (p. 168), le centre universitaire vertical (p. 172), le centre administratif fait de deux ovoïdes vitrés (p. 203), le centre de recherche aux sphères tenues dans une ossature ouverte (p. 204), le théâtre spatiodynamique (p. 167, 189) et le centre de loisirs sexuels (p. 170–171). Leurs dimensions et leurs règles suivent le texte : des bandes de cellules préfabriquées à deux étages, à 10–30 m, de 100 à 500 cellules par bande, avec ascenseurs, coursives décalées, aires d’atterrissage en toiture et terrasses individuelles, le sol laissé dessous aux champs, aux jardins et aux forêts (p. 137, 146–148) ; des façades est-ouest en climat tempéré, de sorte que les bandes courent du nord au sud (p. 178) ; des plates-formes pour hélicoptères au sommet des centres verticaux et des hélibus entre les villes (p. 135, 146) ; une coque de théâtre de 100 à 250 m, son public tournant autour d’un cylindre central qui contient le centre commercial, sous une tour de contrôle (p. 186–190) ; le centre de loisirs placé loin de la ville de travail, près de la ville résidentielle, dans un parc (p. 176). Le comportement des habitants suit les mêmes pages : le centre stimulant de chaque unité le matin, pour le travailleur et pour les enfants se rendant à l’école ; le passage par un centre de relaxation intégré en quittant le travail, « quels que soient son grade ou sa spécialité » (p. 175) ; les repas comme loisir intégré dans les deux villes, servis par un personnel formé (p. 173–174) ; le centre de loisirs des couples, le soir. Les ordres du cerveau suivent les topologies : éclairage pulsé ou constant de la circulation et correction automatique d’un jour anormalement sombre « du fait d’un plafond très bas » (p. 156–157) ; fonds sonores stimulants ou décontractants, et zones de silence (p. 160) ; cloisons d’air soufflé, murs de chaleur et cloisons d’eau autour des habitations, et diffusion d’odeurs (p. 161–162) ; sculptures-tours aux carrefours, baromètres à certaines heures et informatrices à d’autres, et sculptures autonomes plus petites circulant parmi les passants (p. 181–184).</p>
+    <ul class="pts">
+      <li>Formes des bâtiments d’après les planches du Studio Yves Hervochon (p. 167–204).</li>
+      <li>Bandes résidentielles : cellules à deux étages sur pylônes, à 10–30 m, 100 à 500 par bande (p. 137, 146–148).</li>
+      <li>Bandes nord–sud, façades est–ouest (p. 178).</li>
+      <li>Plates-formes pour hélicoptères et hélibus (p. 135, 146).</li>
+      <li>Coque du théâtre de 100 à 250 m, public tournant autour d’un cylindre central (p. 186–190).</li>
+      <li>Journées : centre stimulant le matin, centre de relaxation après le travail (p. 175).</li>
+      <li>Ordres du cerveau selon les topologies (p. 156–162, 181–184).</li>
+    </ul>
     <h3>Ce qui est imaginé</h3>
-    <p>Le livre ne donne aucun plan de ville ; la disposition est donc la mienne : une ville de travail de trois centres verticaux autour d’un carrefour, un satellite résidentiel de seize bandes à quelque 1,5 km au sud, le théâtre entre les deux, le centre de loisirs dans un parc à l’est, un centre agricole à l’ouest, une école, et la C.C.C. au carrefour principal. Les centres de relaxation et les centres stimulants, les restaurants, l’école, le centre agricole et le bâtiment de la C.C.C. sont décrits sans être dessinés, et figurent comme de simples pavillons. Les seize bandes de cinq cents cellules logent 20 000 habitants, chaque point en représentant dix, dans les limites de 10 000 à 500 000 que le texte prévoit pour une cité résidentielle (p. 147). Les habitants appartiennent aux catégories que le texte nomme : travailleurs, personnel de l’alimentation et des loisirs collectifs, étudiants, enfants, et retraités, la cité résidentielle étant un lieu de retrait « temporaire ou définitif, selon l’âge » (p. 132). Leurs proportions, leurs heures de lever et de départ, les services du personnel et le week-end, dont le texte ne parle pas, sont des décisions de ma part.</p>
-    <p>Le texte dit que le cerveau agit sur les événements par des ordres quantifiés, sans dire comment un habitant en vient à appuyer sur un bouton. Chaque habitant porte donc un tonus compris entre 0 et 1, lu comme l’alternance de contraction et de décontraction de Schöffer (p. 137–138, 145) : le travail, le centre stimulant et une ambiance stimulante l’élèvent, le sommeil, le centre de relaxation et une ambiance décontractante l’abaissent, et chaque activité appelle un tonus. Quand les deux divergent, un habitant placé devant un poste de commande (dans sa cellule, au travail, au théâtre) peut demander plus ou moins de lumière, de son, de climat ou d’odeur, en choisissant le phénomène qui pèse le plus sur lui à ce moment. Le cerveau atténue ces ordres avec une demi-vie de dix minutes, les ajoute au rythme horaire de chaque zone, et rend des consignes qui agissent à leur tour sur le tonus des habitants. L’écart entre le tonus dont chaque habitant a besoin et celui qu’il a, en moyenne sur les habitants éveillés, est affiché comme mesure de désynchronisation, d’après l’idée de Schöffer que des rythmes individuels et collectifs désaccordés produisent des « traumatismes » (p. 145). Le tonus, ses constantes et cette mesure sont de mon fait.</p>
+    <ul class="pts">
+      <li>Le plan est le mien : le livre n’en donne pas.</li>
+      <li>Trois centres verticaux, seize bandes résidentielles à ≈ 1,5 km au sud, théâtre, parc, école, centre agricole, C.C.C.</li>
+      <li>Bâtiments non dessinés figurés en simples pavillons.</li>
+      <li>20 000 habitants, un point pour dix (le texte prévoit 10 000 à 500 000, p. 147).</li>
+      <li>Proportions, horaires, services et week-ends : mes décisions.</li>
+      <li>Chaque habitant porte un tonus de 0 à 1, d’après la contraction / décontraction de Schöffer (p. 137–138, 145).</li>
+      <li>Les ordres s’atténuent avec une demi-vie de 10 minutes.</li>
+      <li>Indice de désynchronisation d’après les « traumatismes » de Schöffer (p. 145) ; ses constantes sont les miennes.</li>
+    </ul>
     <h3>Paris comme environnement</h3>
-    <p>Le cerveau de Schöffer devait lire « les changements constants survenus dans leur environnement naturel et artificiel » (p. 184). L’environnement naturel est ici le temps qu’il fait à Paris, tiré des mêmes sources que la tour : la hauteur du soleil donne le jour et la nuit ; une forte nébulosité de jour allume la lumière artificielle ; une température, un vent ou une humidité hors d’une plage de confort font monter les cloisons climatiques ; la prévision du lendemain agite les sculptures-tours à leurs heures de baromètre. L’environnement artificiel est la circulation, le bruit et l’information de la ville : les comptages routiers de Paris règlent la densité des trajets, le bruit de rue estimé pèse sur les fonds décontractants de la ville résidentielle, et le débit des dépêches, des messages et des modifications commande la lumière de la ville de travail et le mode d’information des tours. Ces affectations sont les miennes, et l’onglet Cerveau les énumère chacune avec sa valeur et son statut en direct.</p>
+    <ul class="pts">
+      <li>Environnement naturel ← temps de Paris : soleil, nébulosité, température, vent, humidité, prévision.</li>
+      <li>Environnement artificiel ← comptages routiers, bruit de rue estimé, débit des dépêches et messages.</li>
+      <li>Ces affectations sont les miennes ; l’onglet Cerveau les énumère, avec leur valeur en direct.</li>
+    </ul>
     <h3>Ce qui est laissé de côté</h3>
-    <p>Les villes-loisirs autonomes, riveraines, alpines, intellectuelles, spirituelles ou artistiques, avec leurs migrations saisonnières (p. 177–180) ; les coquilles conditionnées, sous-marines ou extra-terrestres, et les centres statiques par lesquels certains travailleurs passeraient obligatoirement (p. 180) ; la croissance et le démontage des bandes sous le contrôle de centres de statistiques expansionnelles (p. 149–150, 193) ; les anneaux brise-lumière et les hélices-miroirs de l’architecture programmée (p. 191–193) ; la rotation du public et le programme du théâtre, et l’intérieur du centre de loisirs, dont la simulation ne montre que les arrivées et les départs. La Tour Lumière elle-même appartient à Paris et reste sur l’autre page.</p>
+    <ul class="pts">
+      <li>Les villes-loisirs autonomes et les migrations saisonnières (p. 177–180).</li>
+      <li>Les coquilles conditionnées ; les centres statiques obligatoires (p. 180).</li>
+      <li>Croissance et démontage des bandes (p. 149–150, 193).</li>
+      <li>Anneaux brise-lumière et hélices-miroirs (p. 191–193).</li>
+      <li>Le programme du théâtre et l’intérieur du centre de loisirs.</li>
+    </ul>
     <h3>Sources</h3>
     <div class="refs">Nicolas Schöffer, <i>La Ville cybernétique</i> (Paris : Tchou, 1969 ; Naima, 2018), p. 130–194 ; planches © ADAGP, Paris.<br>Nina Stener Jørgensen, « The Power of the Tower: Nicolas Schöffer’s Tour Lumière Cybernétique for La Défense (1962–1973) », <i>Architectural Histories</i> 12, n° 1 (2024) : 1–19.<br>Carlotta Darò, « Nicolas Schöffer and the Cybernetic City », <i>AA Files</i> 69 (2014) : 3–11.<br><br>Données : comme sur la page de la tour (Open-Meteo, Ville de Paris, Santé publique France, franceinfo, Bluesky, Wikimedia).</div>
   </div>
@@ -271,8 +339,8 @@ a.back{color:var(--ochre);text-decoration:none;border:1px solid var(--line);padd
 
 <div id="overlay"><div class="card">
   <h2>La Ville cybernétique</h2>
-  <p lang="fr">Une simulation de la ville que Nicolas Schöffer décrit dans <i>La Ville cybernétique</i> (1969) : une ville de travail verticale, une ville résidentielle horizontale sur pylônes, des loisirs entre les deux, et une commande cybernétique centrale qui règle le temps, la lumière, le son, les climats et l’espace. Ses habitants suivent les règles du livre ; le plan et l’environnement sont imaginés, et ce sont les données de Paris, en direct, qui tiennent lieu de climat, de ciel et de rumeur.</p>
-  <p lang="en">A simulation of the city Nicolas Schöffer describes in <i>La Ville cybernétique</i> (1969): a vertical work city, a horizontal residential city on pylons, leisure between the two, and a central cybernetic command regulating time, light, sound, climates and space. Its inhabitants follow the book’s rules; the plan and the surroundings are imagined, and live Paris data stand in for their weather, sky and hum.</p>
+  <p lang="fr">Simulation de <i>La Ville cybernétique</i> de Schöffer (1969). Habitants selon le livre ; plan et environnement imaginés ; données de Paris en direct.</p>
+  <p lang="en">A simulation of Schöffer’s <i>La Ville cybernétique</i> (1969). Inhabitants follow the book; plan and surroundings imagined; live Paris data.</p>
   <div class="opts"><label><span lang="fr">habitants</span><span lang="en">inhabitants</span> <select id="pop"><option value="1000">10 000</option><option value="2000" selected>20 000</option><option value="3000">30 000</option></select></label><label><input type="checkbox" id="start-sound"> <span lang="fr">son</span><span lang="en">sound</span></label><span style="flex:1"></span><span class="ovl-lang"><button data-ui="fr" class="btn">FR</button> <button data-ui="en" class="btn">EN</button></span></div>
   <button id="start"><span lang="fr">Mettre en marche</span><span lang="en">Start</span></button>
 </div></div>
